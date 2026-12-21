@@ -303,14 +303,14 @@
    "last_grade": "hard"
   },
   "C10": {
-   "state": "new",
+   "state": "learning",
    "ease": 2.5,
    "interval": 0,
-   "due": null,
-   "reps": 0,
+   "due": "2026-12-22T00:52:47+08:00",
+   "reps": 1,
    "lapses": 0,
-   "last": null,
-   "last_grade": null
+   "last": "2026-12-22T00:42:47+08:00",
+   "last_grade": "again"
   },
   "C11": {
    "state": "new",
@@ -2043,14 +2043,14 @@
    "last_grade": null
   },
   "G104": {
-   "state": "learning",
+   "state": "review",
    "ease": 2.35,
-   "interval": 0,
-   "due": "2026-12-21T23:47:09+08:00",
-   "reps": 1,
+   "interval": 1,
+   "due": "2026-12-23T00:41:43+08:00",
+   "reps": 2,
    "lapses": 0,
-   "last": "2026-12-21T23:37:09+08:00",
-   "last_grade": "hard"
+   "last": "2026-12-22T00:41:43+08:00",
+   "last_grade": "good"
   },
   "G105": {
    "state": "new",
@@ -2163,6 +2163,56 @@
    "last_grade": null
   },
   "G116": {
+   "state": "new",
+   "ease": 2.5,
+   "interval": 0,
+   "due": null,
+   "reps": 0,
+   "lapses": 0,
+   "last": null,
+   "last_grade": null
+  },
+  "G117": {
+   "state": "review",
+   "ease": 2.5,
+   "interval": 1,
+   "due": "2026-12-23T01:41:08+08:00",
+   "reps": 1,
+   "lapses": 0,
+   "last": "2026-12-22T01:41:08+08:00",
+   "last_grade": "good"
+  },
+  "G118": {
+   "state": "new",
+   "ease": 2.5,
+   "interval": 0,
+   "due": null,
+   "reps": 0,
+   "lapses": 0,
+   "last": null,
+   "last_grade": null
+  },
+  "G119": {
+   "state": "new",
+   "ease": 2.5,
+   "interval": 0,
+   "due": null,
+   "reps": 0,
+   "lapses": 0,
+   "last": null,
+   "last_grade": null
+  },
+  "G120": {
+   "state": "new",
+   "ease": 2.5,
+   "interval": 0,
+   "due": null,
+   "reps": 0,
+   "lapses": 0,
+   "last": null,
+   "last_grade": null
+  },
+  "G121": {
    "state": "new",
    "ease": 2.5,
    "interval": 0,
@@ -2548,6 +2598,27 @@
   {
    "t": "2026-12-22T00:38:48+08:00",
    "id": "G112",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2026-12-22T00:41:43+08:00",
+   "id": "G104",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2026-12-22T00:42:47+08:00",
+   "id": "C10",
+   "grade": "again",
+   "interval": 0,
+   "state": "learning"
+  },
+  {
+   "t": "2026-12-22T01:41:08+08:00",
+   "id": "G117",
    "grade": "good",
    "interval": 1,
    "state": "review"
