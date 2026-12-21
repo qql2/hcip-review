@@ -379,7 +379,12 @@
    "tag": "2类",
    "q": "Network-LSA（2 类）由谁产生？描述了哪些内容？Link State ID 是什么？",
    "a": "由 DR 产生；描述该 MA 网段内所有与 DR 建立邻接的路由器（含 DR 自己）以及网段掩码。Link State ID = DR 的接口 IP 地址。",
-   "tier": "core"
+   "tier": "core",
+   "children": [
+    "G100",
+    "G101",
+    "G102"
+   ]
   },
   {
    "id": "C08",
@@ -388,7 +393,12 @@
    "q": "区域内路由计算依赖哪两类 LSA？SPF 计算的两个阶段分别做什么？",
    "a": "依赖 Router-LSA 和 Network-LSA。Phase 1：以自己为根构建 SPF 树（每次选累计 Cost 最小的节点加入）；Phase 2：把网段信息作为叶子挂到对应节点，计算最优路由。",
    "note": "SPF 树是单向最短路径，保证区域内路由无环。",
-   "tier": "core"
+   "tier": "core",
+   "children": [
+    "G104",
+    "G105",
+    "G106"
+   ]
   },
   {
    "id": "C09",
@@ -1850,6 +1860,95 @@
    "a": "末梢网段是只挂在本路由器接口上、下面没有其他 OSPF 路由器的网段（如 Loopback、只接手机/电脑的家中网段、只接服务器的 LAN 口）。判断只看「这个网段上还有没有别的 OSPF 路由器」：手机、电脑跑不了 OSPF，接多少台都仍是末梢网段；如果有另一台开了 OSPF 的路由器也接在同一网段，那就是 TransNet。末梢网段属于网段信息，在 SPF 树里是叶子；与「Stub 区域」（区域类型）无关。",
    "tier": "aux",
    "note": "2026-12-21 用户反馈“家里路由器接手机电脑”的类比易懂，已写入卡片"
+  },
+  {
+   "id": "G100",
+   "deck": "07 细颗粒·易错点",
+   "tag": "2类",
+   "q": "Network-LSA（2 类）具体描述哪些内容？",
+   "a": "描述该 MA 网段内所有与 DR 建立邻接关系的路由器（Attached Router，含 DR 自己），以及该网段的网络掩码。",
+   "tier": "core",
+   "note": "2026-12-21 由 C07 答成「网段内所有路由器」拆分"
+  },
+  {
+   "id": "G101",
+   "deck": "07 细颗粒·易错点",
+   "tag": "2类",
+   "q": "Network-LSA 的 Link State ID 是什么？",
+   "a": "DR 的接口 IP 地址。",
+   "tier": "core",
+   "note": "2026-12-21 由 C07 不知道拆分"
+  },
+  {
+   "id": "G102",
+   "deck": "07 细颗粒·易错点",
+   "tag": "2类",
+   "q": "Network-LSA 里是否携带网段掩码？",
+   "a": "携带，字段名 Network Mask，内容是 MA 网络的子网掩码。",
+   "tier": "core"
+  },
+  {
+   "id": "G103",
+   "deck": "07 细颗粒·易错点",
+   "tag": "LSA头",
+   "q": "Link State ID 是什么？它在 1/2/3/4/5 类 LSA 中分别指什么？",
+   "a": "Link State ID 是 LSA 头部字段，和 LS Type、Advertising Router 一起标识一个 LSA，表示「这条 LSA 说的是谁」。1 类＝产生者的 Router ID；2 类＝DR 的接口 IP；3 类＝目的网段地址；4 类＝ASBR 的 Router ID；5 类＝外部目的网段地址。",
+   "tier": "core",
+   "note": "2026-12-21 由 G101 前置概念补充"
+  },
+  {
+   "id": "G104",
+   "deck": "07 细颗粒·易错点",
+   "tag": "SPF",
+   "q": "什么是区域内路由？它依赖哪两类 LSA？",
+   "a": "目的地就在本区域内的路由（Intra-Area），由 Router-LSA（1 类）和 Network-LSA（2 类）经 SPF 算出；3 类 Network Summary 是区域间路由，不是区域内路由。",
+   "tier": "core",
+   "note": "2026-12-21 由 C08 混淆「区域内路由 / Network Summary」拆分"
+  },
+  {
+   "id": "G105",
+   "deck": "07 细颗粒·易错点",
+   "tag": "SPF",
+   "q": "SPF 计算的 Phase 1 做什么？",
+   "a": "构建 SPF 树：以本路由器为根，根据 Router-LSA 和 Network-LSA 的拓扑信息，每次把累计 Cost 最小的节点加入树，直到所有节点入树。",
+   "tier": "core",
+   "note": "2026-12-21 由 C08 不知道拆分"
+  },
+  {
+   "id": "G106",
+   "deck": "07 细颗粒·易错点",
+   "tag": "SPF",
+   "q": "SPF 计算的 Phase 2 做什么？",
+   "a": "计算最优路由：把 Router-LSA、Network-LSA 中的网段信息作为叶子挂到对应节点上，按节点加入树的顺序计算，已出现过的路由忽略。",
+   "tier": "core",
+   "note": "2026-12-21 由 C08 不知道拆分"
+  },
+  {
+   "id": "G107",
+   "deck": "07 细颗粒·易错点",
+   "tag": "SPF",
+   "q": "SPF 生成的树有什么特点？（谁为根、到各节点路径、有没有环）",
+   "a": "是以本路由器为根的单源最短路径树（Shortest Path Tree）：从根到树中每个节点的路径开销都是最小；树中路径是单向的，保证区域内路由无环。它不叫「最小生成树」。",
+   "tier": "core",
+   "note": "2026-12-21 用户确认 SPF 理解后固化"
+  },
+  {
+   "id": "G108",
+   "deck": "07 细颗粒·易错点",
+   "tag": "SPF",
+   "q": "SPF Phase 2 中，到一个叶子网段的 Cost 是怎么算出来的？",
+   "a": "到该网段所属路由器节点的累计 Cost，再加上该节点连向这个网段的出接口 Cost。例：到 R4 的累计 Cost 是 4，R4 的 10.0.34.0/24 StubNet 接口 Cost 是 1，则到 10.0.34.0/24 的 Cost＝5。",
+   "tier": "core",
+   "note": "2026-12-21 用户追问 Phase 2 后拆分"
+  },
+  {
+   "id": "G109",
+   "deck": "07 细颗粒·易错点",
+   "tag": "路由来源",
+   "q": "OSPF 的区域内路由、区域间路由、外部路由分别由哪类 LSA 算出来？",
+   "a": "区域内路由：本区域的 1 类 Router-LSA ＋ 2 类 Network-LSA（SPF）；区域间路由：ABR 产生的 3 类 Network Summary-LSA；外部路由：ASBR 产生的 5 类 AS-external-LSA，或 NSSA 内的 7 类 NSSA-LSA。",
+   "tier": "core",
+   "note": "2026-12-21 补足「区域内路由」概念后新增"
   }
  ]
 }

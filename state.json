@@ -273,24 +273,24 @@
    "last_grade": "again"
   },
   "C07": {
-   "state": "new",
-   "ease": 2.5,
+   "state": "learning",
+   "ease": 2.35,
    "interval": 0,
-   "due": null,
-   "reps": 0,
+   "due": "2026-12-21T23:15:37+08:00",
+   "reps": 1,
    "lapses": 0,
-   "last": null,
-   "last_grade": null
+   "last": "2026-12-21T23:05:37+08:00",
+   "last_grade": "hard"
   },
   "C08": {
-   "state": "new",
-   "ease": 2.5,
+   "state": "learning",
+   "ease": 2.35,
    "interval": 0,
-   "due": null,
-   "reps": 0,
+   "due": "2026-12-21T23:24:10+08:00",
+   "reps": 1,
    "lapses": 0,
-   "last": null,
-   "last_grade": null
+   "last": "2026-12-21T23:14:10+08:00",
+   "last_grade": "hard"
   },
   "C09": {
    "state": "new",
@@ -1953,14 +1953,14 @@
    "last_grade": null
   },
   "G95": {
-   "state": "new",
+   "state": "review",
    "ease": 2.5,
-   "interval": 0,
-   "due": null,
-   "reps": 0,
+   "interval": 1,
+   "due": "2026-12-22T23:03:43+08:00",
+   "reps": 1,
    "lapses": 0,
-   "last": null,
-   "last_grade": null
+   "last": "2026-12-21T23:03:43+08:00",
+   "last_grade": "good"
   },
   "G96": {
    "state": "new",
@@ -1993,6 +1993,106 @@
    "last_grade": null
   },
   "G99": {
+   "state": "new",
+   "ease": 2.5,
+   "interval": 0,
+   "due": null,
+   "reps": 0,
+   "lapses": 0,
+   "last": null,
+   "last_grade": null
+  },
+  "G100": {
+   "state": "new",
+   "ease": 2.5,
+   "interval": 0,
+   "due": null,
+   "reps": 0,
+   "lapses": 0,
+   "last": null,
+   "last_grade": null
+  },
+  "G101": {
+   "state": "new",
+   "ease": 2.5,
+   "interval": 0,
+   "due": null,
+   "reps": 0,
+   "lapses": 0,
+   "last": null,
+   "last_grade": null
+  },
+  "G102": {
+   "state": "new",
+   "ease": 2.5,
+   "interval": 0,
+   "due": null,
+   "reps": 0,
+   "lapses": 0,
+   "last": null,
+   "last_grade": null
+  },
+  "G103": {
+   "state": "new",
+   "ease": 2.5,
+   "interval": 0,
+   "due": null,
+   "reps": 0,
+   "lapses": 0,
+   "last": null,
+   "last_grade": null
+  },
+  "G104": {
+   "state": "learning",
+   "ease": 2.35,
+   "interval": 0,
+   "due": "2026-12-21T23:47:09+08:00",
+   "reps": 1,
+   "lapses": 0,
+   "last": "2026-12-21T23:37:09+08:00",
+   "last_grade": "hard"
+  },
+  "G105": {
+   "state": "new",
+   "ease": 2.5,
+   "interval": 0,
+   "due": null,
+   "reps": 0,
+   "lapses": 0,
+   "last": null,
+   "last_grade": null
+  },
+  "G106": {
+   "state": "new",
+   "ease": 2.5,
+   "interval": 0,
+   "due": null,
+   "reps": 0,
+   "lapses": 0,
+   "last": null,
+   "last_grade": null
+  },
+  "G107": {
+   "state": "new",
+   "ease": 2.5,
+   "interval": 0,
+   "due": null,
+   "reps": 0,
+   "lapses": 0,
+   "last": null,
+   "last_grade": null
+  },
+  "G108": {
+   "state": "new",
+   "ease": 2.5,
+   "interval": 0,
+   "due": null,
+   "reps": 0,
+   "lapses": 0,
+   "last": null,
+   "last_grade": null
+  },
+  "G109": {
    "state": "new",
    "ease": 2.5,
    "interval": 0,
@@ -2337,6 +2437,34 @@
    "t": "2026-12-21T22:56:40+08:00",
    "id": "C06",
    "grade": "again",
+   "interval": 0,
+   "state": "learning"
+  },
+  {
+   "t": "2026-12-21T23:03:43+08:00",
+   "id": "G95",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2026-12-21T23:05:37+08:00",
+   "id": "C07",
+   "grade": "hard",
+   "interval": 0,
+   "state": "learning"
+  },
+  {
+   "t": "2026-12-21T23:14:10+08:00",
+   "id": "C08",
+   "grade": "hard",
+   "interval": 0,
+   "state": "learning"
+  },
+  {
+   "t": "2026-12-21T23:37:09+08:00",
+   "id": "G104",
+   "grade": "hard",
    "interval": 0,
    "state": "learning"
   }
