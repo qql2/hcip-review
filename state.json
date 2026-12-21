@@ -2123,14 +2123,14 @@
    "last_grade": null
   },
   "G112": {
-   "state": "new",
+   "state": "review",
    "ease": 2.5,
-   "interval": 0,
-   "due": null,
-   "reps": 0,
+   "interval": 1,
+   "due": "2026-12-23T00:38:48+08:00",
+   "reps": 1,
    "lapses": 0,
-   "last": null,
-   "last_grade": null
+   "last": "2026-12-22T00:38:48+08:00",
+   "last_grade": "good"
   },
   "G113": {
    "state": "new",
@@ -2544,6 +2544,13 @@
    "grade": "hard",
    "interval": 0,
    "state": "learning"
+  },
+  {
+   "t": "2026-12-22T00:38:48+08:00",
+   "id": "G112",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
   }
  ]
 }
