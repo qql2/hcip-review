@@ -365,7 +365,13 @@
    "tag": "1类",
    "q": "Router-LSA 中的三种 Link Type 及各自的 Link ID、Link Data 是什么？",
    "a": "P2P：Link ID=邻居 Router ID，Link Data=本端接口 IP；TransNet：Link ID=DR 接口 IP，Link Data=本端接口 IP；StubNet：Link ID=网段地址，Link Data=掩码。前两类是拓扑信息，StubNet 是网段信息。",
-   "tier": "core"
+   "tier": "core",
+   "children": [
+    "G95",
+    "G96",
+    "G97",
+    "G98"
+   ]
   },
   {
    "id": "C07",
@@ -1802,6 +1808,48 @@
    "a": "在传输区域（Transit Area）内、由两台 ABR 之间建立的一条逻辑点到点链路，用来让骨干区域在逻辑上连续；虚连接永远属于 Area 0，只能穿越一个传输区域（不能穿越 Stub/NSSA），两端必须是 ABR。",
    "tier": "aux",
    "note": "2026-12-21 由 G91「虚连接端点」前置概念补充"
+  },
+  {
+   "id": "G95",
+   "deck": "07 细颗粒·易错点",
+   "tag": "1类",
+   "q": "Router-LSA 中的三种 Link Type 分别是什么？",
+   "a": "Point-to-Point（P2P）、TransNet、StubNet。",
+   "tier": "core",
+   "note": "2026-12-21 由 C06 不知道拆分"
+  },
+  {
+   "id": "G96",
+   "deck": "07 细颗粒·易错点",
+   "tag": "1类",
+   "q": "P2P（Point-to-Point）类型 Link 的 Link ID 和 Link Data 分别是什么？",
+   "a": "Link ID＝邻居路由器的 Router ID；Link Data＝宣告该 LSA 的路由器本端接口的 IP 地址。",
+   "tier": "aux"
+  },
+  {
+   "id": "G97",
+   "deck": "07 细颗粒·易错点",
+   "tag": "1类",
+   "q": "TransNet 类型 Link 的 Link ID 和 Link Data 分别是什么？",
+   "a": "Link ID＝DR 的接口 IP 地址；Link Data＝本端接口的 IP 地址。",
+   "tier": "aux"
+  },
+  {
+   "id": "G98",
+   "deck": "07 细颗粒·易错点",
+   "tag": "1类",
+   "q": "StubNet 类型 Link 的 Link ID 和 Link Data 分别是什么？",
+   "a": "Link ID＝该网段的网络地址；Link Data＝该网段的掩码。",
+   "tier": "aux"
+  },
+  {
+   "id": "G99",
+   "deck": "07 细颗粒·易错点",
+   "tag": "1类",
+   "q": "什么是末梢网段（StubNet）？用家里的路由器怎么理解？它和 TransNet 的区别是什么？",
+   "a": "末梢网段是只挂在本路由器接口上、下面没有其他 OSPF 路由器的网段（如 Loopback、只接手机/电脑的家中网段、只接服务器的 LAN 口）。判断只看「这个网段上还有没有别的 OSPF 路由器」：手机、电脑跑不了 OSPF，接多少台都仍是末梢网段；如果有另一台开了 OSPF 的路由器也接在同一网段，那就是 TransNet。末梢网段属于网段信息，在 SPF 树里是叶子；与「Stub 区域」（区域类型）无关。",
+   "tier": "aux",
+   "note": "2026-12-21 用户反馈“家里路由器接手机电脑”的类比易懂，已写入卡片"
   }
  ]
 }
