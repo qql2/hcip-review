@@ -3,6 +3,8 @@
 基于知识库「华为认证培训」中的 OSPF 系列课件与用户笔记《OSPF 新增知识笔记》整理。
 目标：通过 HCIP 认证（HCIP-Datacom-Core，H12-821）。
 
+> 备份仓库：`github.com/qql2/ospf-review`（私有）。每次复习后可在此提交最新 `state.json`。
+
 ## 文件说明
 
 | 文件 | 用途 |
