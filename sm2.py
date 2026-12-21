@@ -1,0 +1,309 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""OSPF 间隔复习调度器（Anki 风格 SM-2 简化版）
+
+用法：
+  python3 sm2.py due [--new N] [--limit N] [--json]   列出当前到期卡片
+  python3 sm2.py show <id>                             查看某张卡片的正反面
+  python3 sm2.py grade <id> <again|hard|good|easy>      对一张卡评分并更新调度
+  python3 sm2.py stats                                  查看总体统计与到期预测
+  python3 sm2.py export-md [path]                       导出 Markdown 卡片清单
+  python3 sm2.py reset                                  清空复习进度（卡片不删）
+"""
+import argparse
+import json
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+TZ = timezone(timedelta(hours=8))  # 北京时间，便于阅读与跨会话对齐
+BASE = Path(__file__).resolve().parent
+CARDS_FILE = BASE / "cards.json"
+STATE_FILE = BASE / "state.json"
+
+GRADES = {
+    "again": "again", "忘记": "again", "不会": "again", "again": "again", "1": "again",
+    "hard": "hard", "困难": "hard", "模糊": "hard", "2": "hard",
+    "good": "good", "记得": "good", "会": "good", "3": "good",
+    "easy": "easy", "简单": "easy", "4": "easy",
+}
+LEARN_MINUTES = 10
+
+
+def now():
+    return datetime.now(TZ).replace(microsecond=0)
+
+
+def iso(dt):
+    return dt.isoformat(timespec="seconds")
+
+
+def load_cards():
+    data = json.loads(CARDS_FILE.read_text(encoding="utf-8"))
+    return data["meta"], data["cards"]
+
+
+def default_state(cards):
+    return {
+        "version": 1,
+        "created": iso(now()),
+        "cards": {
+            c["id"]: {"state": "new", "ease": 2.5, "interval": 0, "due": None,
+                      "reps": 0, "lapses": 0, "last": None, "last_grade": None}
+            for c in cards
+        },
+        "log": [],
+    }
+
+
+def load_state(cards):
+    if not STATE_FILE.exists():
+        st = default_state(cards)
+        STATE_FILE.write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+        return st
+    st = json.loads(STATE_FILE.read_text(encoding="utf-8"))
+    for c in cards:  # 新增卡片自动补齐
+        st["cards"].setdefault(c["id"], {"state": "new", "ease": 2.5, "interval": 0,
+                                         "due": None, "reps": 0, "lapses": 0,
+                                         "last": None, "last_grade": None})
+    return st
+
+
+def save_state(st):
+    STATE_FILE.write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def is_due(entry, t):
+    if entry["state"] == "new":
+        return True
+    if not entry.get("due"):
+        return True
+    return datetime.fromisoformat(entry["due"]) <= t
+
+
+def schedule(entry, grade, t):
+    """返回更新后的 entry（原地修改并返回下次到期时间）"""
+    e = dict(entry)
+    e["reps"] = e.get("reps", 0) + 1
+    e["last"] = iso(t)
+    e["last_grade"] = grade
+    state = e["state"]
+    ease = e["ease"]
+    interval = e["interval"]
+
+    if state == "new":
+        if grade == "again":
+            e.update(state="learning", due=iso(t + timedelta(minutes=LEARN_MINUTES)), interval=0)
+        elif grade == "hard":
+            e.update(state="learning", due=iso(t + timedelta(minutes=LEARN_MINUTES)), interval=0, ease=max(1.3, ease - 0.15))
+        elif grade == "good":
+            e.update(state="review", interval=1, due=iso(t + timedelta(days=1)))
+        else:  # easy
+            e.update(state="review", interval=4, due=iso(t + timedelta(days=4)), ease=min(3.2, ease + 0.15))
+        return e
+
+    if state in ("learning", "relearning"):
+        if grade in ("again", "hard"):
+            e["due"] = iso(t + timedelta(minutes=LEARN_MINUTES))
+            if grade == "hard":
+                e["ease"] = max(1.3, e["ease"] - 0.15)
+        elif grade == "good":
+            new_int = max(1, round(interval * 0.5)) if state == "relearning" and interval else 1
+            e.update(state="review", interval=new_int, due=iso(t + timedelta(days=new_int)))
+        else:  # easy
+            new_int = max(1, interval) if state == "relearning" and interval else 4
+            e.update(state="review", interval=new_int, ease=min(3.2, e["ease"] + 0.15),
+                     due=iso(t + timedelta(days=new_int)))
+        return e
+
+    # state == "review"
+    if grade == "again":
+        e.update(state="relearning", lapses=e.get("lapses", 0) + 1,
+                 ease=max(1.3, ease - 0.2), due=iso(t + timedelta(minutes=LEARN_MINUTES)))
+        return e
+    if grade == "hard":
+        new_int = max(1, round(interval * 1.2))
+        e.update(interval=new_int, ease=max(1.3, ease - 0.15),
+                 due=iso(t + timedelta(days=new_int)))
+    elif grade == "good":
+        new_int = max(1, round(interval * ease))
+        e.update(interval=new_int, due=iso(t + timedelta(days=new_int)))
+    else:  # easy
+        new_int = max(1, round(interval * ease * 1.3))
+        e.update(interval=new_int, ease=min(3.2, ease + 0.15),
+                 due=iso(t + timedelta(days=new_int)))
+    return e
+
+
+def cmd_due(args):
+    meta, cards = load_cards()
+    st = load_state(cards)
+    t = now()
+    cand = []
+    for c in cards:
+        e = st["cards"][c["id"]]
+        if not is_due(e, t):
+            continue
+        # 综合卡（已拆分出细颗粒卡的父卡）：等所有细卡都进入复习(已过关)后，才轮到它
+        kids = c.get("children") or []
+        if kids and not all(st["cards"].get(k, {}).get("state") == "review" for k in kids):
+            continue
+        cand.append((c, e))
+    # 排序：到期复习卡在前；新卡里考纲内(core)在前、了解类(aux)在后
+    cand.sort(key=lambda ce: (
+        0 if ce[1]["state"] != "new" else 1,
+        0 if ce[0].get("tier", "core") == "core" else 1,
+    ))
+    out, new_used = [], 0
+    for c, e in cand:
+        if e["state"] == "new":
+            if new_used >= args.new:
+                continue
+            new_used += 1
+        out.append((c, e))
+        if args.limit and len(out) >= args.limit:
+            break
+    if args.json:
+        print(json.dumps([{"id": c["id"], "deck": c["deck"], "tag": c["tag"],
+                           "tier": c.get("tier", "core"),
+                           "q": c["q"], "a": c["a"], "state": e["state"]} for c, e in out],
+                         ensure_ascii=False, indent=1))
+        return
+    print(f"到期卡片 {len(out)} 张（含新卡 {new_used} 张）")
+    for c, e in out:
+        print(f"[{c['id']}] ({c['deck']} / {c['tag']}) {c['q']}  <{e['state']}>")
+
+
+def cmd_show(args):
+    meta, cards = load_cards()
+    cmap = {c["id"]: c for c in cards}
+    if args.id not in cmap:
+        print("找不到卡片:", args.id, file=sys.stderr)
+        sys.exit(1)
+    c = cmap[args.id]
+    print(f"[{c['id']}] {c['deck']} / {c['tag']}")
+    print("Q:", c["q"])
+    print("A:", c["a"])
+    if c.get("note"):
+        print("提示:", c["note"])
+
+
+def cmd_grade(args):
+    meta, cards = load_cards()
+    st = load_state(cards)
+    cmap = {c["id"]: c for c in cards}
+    cid = args.id.upper()
+    if cid not in cmap:
+        print("找不到卡片:", args.id, file=sys.stderr)
+        sys.exit(1)
+    g = GRADES.get(args.grade.lower())
+    if not g:
+        print("评分只能是 again/hard/good/easy", file=sys.stderr)
+        sys.exit(1)
+    t = now()
+    before = st["cards"][cid]
+    after = schedule(before, g, t)
+    st["cards"][cid] = after
+    st.setdefault("log", []).append({"t": iso(t), "id": cid, "grade": g,
+                                     "interval": after["interval"], "state": after["state"]})
+    save_state(st)
+    print(f"[{cid}] 评分={g} → 状态={after['state']}, 间隔={after['interval']}天, 下次到期={after['due']}")
+
+
+def cmd_stats(args):
+    meta, cards = load_cards()
+    st = load_state(cards)
+    t = now()
+    cnt = {"new": 0, "learning": 0, "relearning": 0, "review": 0}
+    due_now = 0
+    forecast = {}
+    for c in cards:
+        e = st["cards"][c["id"]]
+        cnt[e["state"]] = cnt.get(e["state"], 0) + 1
+        if is_due(e, t):
+            due_now += 1
+        elif e.get("due"):
+            d = e["due"][:10]
+            forecast[d] = forecast.get(d, 0) + 1
+    print(f"总卡片 {len(cards)} 张 | 新卡 {cnt['new']} | 学习中 {cnt['learning']} | 重学中 {cnt['relearning']} | 复习中 {cnt['review']}")
+    waiting = 0
+    for c in cards:
+        kids = c.get("children") or []
+        e = st["cards"][c["id"]]
+        if kids and is_due(e, t) and not all(st["cards"].get(k, {}).get("state") == "review" for k in kids):
+            waiting += 1
+    print(f"当前到期 {due_now} 张（另有 {waiting} 张「综合卡」在等它的细卡过关后再抽）")
+    if forecast:
+        print("未来到期预测:")
+        for d in sorted(forecast):
+            print(f"  {d}: {forecast[d]} 张")
+    log = st.get("log", [])
+    if log:
+        print(f"累计作答 {len(log)} 次，最近一次: {log[-1]['t']}")
+
+
+def cmd_export_md(args):
+    meta, cards = load_cards()
+    path = Path(args.path) if args.path else BASE / "OSPF_复习卡片.md"
+    lines = [f"# {meta['title']}", "",
+             f"> 共 {len(cards)} 张卡片 · 来源：《{meta['source_kb']}》OSPF 系列课件 · 生成于 {iso(now())}", ""]
+    decks = {}
+    for c in cards:
+        decks.setdefault(c["deck"], []).append(c)
+    for deck, items in decks.items():
+        lines.append(f"## {deck}（{len(items)} 张）")
+        lines.append("")
+        lines.append("| ID | 问题 | 答案 | 备注 |")
+        lines.append("|---|---|---|---|")
+        for c in items:
+            q = c["q"].replace("|", "\\|")
+            a = c["a"].replace("|", "\\|")
+            n = (c.get("note") or "").replace("|", "\\|")
+            lines.append(f"| {c['id']} | {q} | {a} | {n} |")
+        lines.append("")
+    path.write_text("\n".join(lines), encoding="utf-8")
+    print("已导出:", path)
+
+
+def cmd_reset(args):
+    meta, cards = load_cards()
+    st = default_state(cards)
+    save_state(st)
+    print("已重置全部复习进度（卡片内容保持不变）。")
+
+
+def main():
+    p = argparse.ArgumentParser(description="OSPF 间隔复习调度器")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    d = sub.add_parser("due", help="列出到期卡片")
+    d.add_argument("--new", type=int, default=10, help="本次最多带入的新卡数量，默认 10")
+    d.add_argument("--limit", type=int, default=0, help="最多列出多少张，0 表示不限")
+    d.add_argument("--json", action="store_true")
+    d.set_defaults(func=cmd_due)
+
+    s = sub.add_parser("show", help="查看卡片正反面")
+    s.add_argument("id")
+    s.set_defaults(func=cmd_show)
+
+    g = sub.add_parser("grade", help="评分并更新调度")
+    g.add_argument("id")
+    g.add_argument("grade")
+    g.set_defaults(func=cmd_grade)
+
+    st = sub.add_parser("stats", help="查看统计")
+    st.set_defaults(func=cmd_stats)
+
+    e = sub.add_parser("export-md", help="导出 Markdown 卡片清单")
+    e.add_argument("path", nargs="?")
+    e.set_defaults(func=cmd_export_md)
+
+    r = sub.add_parser("reset", help="重置进度")
+    r.set_defaults(func=cmd_reset)
+
+    args = p.parse_args()
+    args.func(args)
+
+
+if __name__ == "__main__":
+    main()
