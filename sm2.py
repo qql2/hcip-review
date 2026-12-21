@@ -73,6 +73,39 @@ def save_state(st):
     STATE_FILE.write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def autopush(min_interval_sec=600):
+    """定时备份：最多每 10 分钟把复习进度 commit + push 到 GitHub 私有仓库。
+    失败不抛出（下次评分时重试），可通过环境变量 NO_AUTOPUSH=1 关闭。"""
+    import os
+    import subprocess
+    import time
+    if os.environ.get("NO_AUTOPUSH"):
+        return
+    marker = BASE / ".last_push"
+    try:
+        if marker.exists():
+            last = float(marker.read_text().strip() or 0)
+            if time.time() - last < min_interval_sec:
+                return
+    except Exception:
+        pass
+    try:
+        subprocess.run(["git", "add", "-A"], cwd=BASE, check=False, timeout=20,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        subprocess.run(["git", "commit", "-q", "-m", f"auto backup {iso(now())}"], cwd=BASE,
+                       check=False, timeout=20,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        p = subprocess.run(["git", "push", "-q", "origin", "main"], cwd=BASE,
+                           timeout=60, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if p.returncode == 0:
+            marker.write_text(str(time.time()))
+            print("  (已自动备份到 GitHub: qql2/hcip-review)")
+        else:
+            print("  (自动备份未成功，下次评分会重试)")
+    except Exception:
+        print("  (自动备份未成功，下次评分会重试)")
+
+
 def is_due(entry, t):
     if entry["state"] == "new":
         return True
@@ -208,6 +241,7 @@ def cmd_grade(args):
                                      "interval": after["interval"], "state": after["state"]})
     save_state(st)
     print(f"[{cid}] 评分={g} → 状态={after['state']}, 间隔={after['interval']}天, 下次到期={after['due']}")
+    autopush()
 
 
 def cmd_stats(args):
