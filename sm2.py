@@ -95,7 +95,9 @@ def autopush(min_interval_sec=600):
         subprocess.run(["git", "commit", "-q", "-m", f"auto backup {iso(now())}"], cwd=BASE,
                        check=False, timeout=20,
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        p = subprocess.run(["git", "push", "-q", "origin", "main"], cwd=BASE,
+        token = os.environ.get("GH_TOKEN", "")
+        url = f"https://x-access-token:{token}@github.com/qql2/hcip-review.git" if token else "origin"
+        p = subprocess.run(["git", "-c", "credential.helper=", "push", "-q", url, "main"], cwd=BASE,
                            timeout=60, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         if p.returncode == 0:
             marker.write_text(str(time.time()))
