@@ -1,0 +1,54 @@
+# OSPF 间隔复习卡组（对话式复习 + SM-2 调度）
+
+基于知识库「华为认证培训」中的 OSPF 系列课件与用户笔记《OSPF 新增知识笔记》整理。
+目标：通过 HCIP 认证（HCIP-Datacom-Core，H12-821）。
+
+## 文件说明
+
+| 文件 | 用途 |
+|---|---|
+| `cards.json` | 卡片库（7 个牌组，190 张问答卡；含 `tier`、`children` 字段） |
+| `state.json` | 每张卡的复习状态（SM-2 调度：ease、间隔、下次到期）与作答日志 |
+| `sm2.py` | 调度器命令行工具（到期查询 / 评分 / 统计 / 导出） |
+| `OSPF_复习卡片.md` | 卡片清单，方便打印或快速浏览 |
+| `README.md` | 本说明 |
+
+> 浏览器复习器相关文件（player.html / build_player.py / ospf_review.html）已按用户要求删除，现在只用对话式复习。
+
+## 一、命令行调度（对话式复习的后台）
+
+```bash
+python3 sm2.py due --new 10          # 列出到期卡片（含最多 10 张新卡）
+python3 sm2.py show B03              # 看某张卡答案
+python3 sm2.py grade B03 good        # 评分：again / hard / good / easy
+python3 sm2.py stats                 # 统计与到期预测
+python3 sm2.py export-md             # 重新导出 Markdown 清单
+```
+
+对话式流程：出题（一次只出一题）→ 用户作答 → 判分（again/hard/good/easy）→ 更新 `state.json` → 出下一题。
+
+## 二、间隔规则（简化 SM-2）
+
+> 讲解/解释类回答遵循 `personal-explainer` Skill（见 /sandbox/workspace/skills/personal-explainer/SKILL.md）。
+
+| 评分 | 新卡 | 复习中 |
+|---|---|---|
+| 忘记 | 10 分钟后再学 | 进入重学，ease −0.2，10 分钟后再看 |
+| 困难 | 10 分钟后再学，ease −0.15 | 间隔 ×1.2，ease −0.15 |
+| 记得 | 1 天后复习 | 间隔 ×ease（ease 初始 2.5） |
+| 简单 | 4 天后复习，ease +0.15 | 间隔 ×ease×1.3，ease +0.15 |
+
+> 说明：卡片内容均取自华为课件与用户笔记中的考点，课件未展开的细节已按课件表述保留，未额外发挥。
+
+## 三、细颗粒卡与综合卡（去冗余规则）
+
+- 原则：**一张卡只考一个点**，细颗粒卡（`07 细颗粒·易错点`）是复习主力。
+- 从某张大卡拆出细卡后，大卡自动转成「**综合卡**」（`children` 字段记录它的细卡）：只有当它的**全部细卡都进入「复习中」状态**（已过关）后，综合卡才会被抽出；否则即使到期也先跳过。这样同一考点不会同一天被大卡、细卡重复考。
+- 综合卡用来做「整段复述」的考前抽查；细卡用来做精准查漏补缺。
+- 想彻底关掉某张综合卡：直接把该卡 state 改成 `suspended`（当前未开放命令，需要时改 state.json）。
+
+## 四、考纲分层（面向 HCIP / H12-821）
+
+- `cards.json` 每张卡有 `tier` 字段：`core`（考纲内必考，重点讲、重点考）、`aux`（了解即可，一句带过、少出卡）。
+- 当前：core 164 张，aux 26 张（虚链路、认证、BFD、FRR、GR/NSR、智能定时器、LSA 头字段、静默接口、LSA 过滤、LSDB 溢出、Options/MTU 细节等）。
+- 新卡出题排序：复习到期卡优先 → 新卡里 core 在前 → aux 在后。
