@@ -99,7 +99,17 @@ def autopush(min_interval_sec=600):
         url = f"https://x-access-token:{token}@github.com/qql2/hcip-review.git" if token else "origin"
         p = subprocess.run(["git", "-c", "credential.helper=", "push", "-q", url, "main"], cwd=BASE,
                            timeout=60, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        if p.returncode == 0:
+        ok = p.returncode == 0
+        if not ok:
+            # git push 连不上 github.com 时，用 GitHub Contents API 兜底上传
+            try:
+                q = subprocess.run([sys.executable, str(BASE / "sync_via_api.py")], cwd=BASE,
+                                   timeout=240, capture_output=True, text=True)
+                out = q.stdout or ""
+                ok = q.returncode == 0 and "ERR" not in out and "done:" in out
+            except Exception:
+                ok = False
+        if ok:
             marker.write_text(str(time.time()))
             print("  (已自动备份到 GitHub: qql2/hcip-review)")
         else:
