@@ -519,7 +519,10 @@
    "tag": "LSA类型",
    "q": "ABR 可能产生哪些类型的 LSA？",
    "a": "Router-LSA（1 类，自身也是路由器）、Network Summary-LSA（3 类）、ASBR-Summary-LSA（4 类）；（NSSA 中做 7→5 转换时也会产生 5 类）。",
-   "tier": "core"
+   "tier": "core",
+   "children": [
+    "G111"
+   ]
   },
   {
    "id": "D01",
@@ -527,7 +530,10 @@
    "tag": "特殊区域",
    "q": "OSPF 定义了哪几种特殊区域？",
    "a": "Stub（末梢）、Totally Stub（完全末梢）、NSSA（非完全末梢）、Totally NSSA（完全非完全末梢）。",
-   "tier": "core"
+   "tier": "core",
+   "children": [
+    "G134"
+   ]
   },
   {
    "id": "D02",
@@ -2190,6 +2196,15 @@
    "a": "不一定。「外部」指路由来源在 OSPF 协议之外（如静态路由、直连、BGP），不是指目的网段在区域外。被引入的网段可以恰好是 OSPF 区域内的网段，这样同一个网段可能既由 ABR 用 3 类通告、又被 ASBR 用 5 类引入，出现同前缀不同来源。",
    "tier": "core",
    "note": "2026-12-22 用户纠正自己的误解并记入笔记"
+  },
+  {
+   "id": "G134",
+   "deck": "07 细颗粒·易错点",
+   "tag": "特殊区域",
+   "q": "骨干区域（Area 0）算 OSPF 的特殊区域吗？",
+   "a": "不算。特殊区域指 Stub、Totally Stub、NSSA、Totally NSSA 这四种；骨干区域 Area 0 是核心区域，不能配置为 Stub 或 NSSA，不属于特殊区域。",
+   "tier": "core",
+   "note": "2026-12-22 用户把骨干区域列入特殊区域后拆卡"
   }
  ]
 }
