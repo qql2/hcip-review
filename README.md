@@ -9,7 +9,7 @@
 
 | 文件 | 用途 |
 |---|---|
-| `cards.json` | 卡片库（7 个牌组，235 张问答卡；含 `tier`、`children` 字段） |
+| `cards.json` | 卡片库（7 个牌组，238 张问答卡；含 `tier`、`children` 字段） |
 | `state.json` | 每张卡的复习状态（SM-2 调度：ease、间隔、下次到期）与作答日志 |
 | `sm2.py` | 调度器命令行工具（到期查询 / 评分 / 统计 / 导出） |
 | `OSPF_复习卡片.md` | 卡片清单，方便打印或快速浏览 |
@@ -52,5 +52,5 @@ python3 sm2.py export-md             # 重新导出 Markdown 清单
 ## 四、考纲分层（面向 HCIP / H12-821）
 
 - `cards.json` 每张卡有 `tier` 字段：`core`（考纲内必考，重点讲、重点考）、`aux`（了解即可，一句带过、少出卡）。
-- 当前：core 204 张，aux 31 张（虚链路、认证、BFD、FRR、GR/NSR、智能定时器、LSA 头字段、静默接口、LSA 过滤、LSDB 溢出、Options/MTU 细节等）。
+- 当前：core 207 张，aux 31 张（虚链路、认证、BFD、FRR、GR/NSR、智能定时器、LSA 头字段、静默接口、LSA 过滤、LSDB 溢出、Options/MTU 细节等）。
 - 新卡出题排序：复习到期卡优先 → 新卡里 core 在前 → aux 在后。
