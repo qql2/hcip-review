@@ -403,24 +403,24 @@
    "last_grade": "hard"
   },
   "D01": {
+   "state": "review",
+   "ease": 2.35,
+   "interval": 1,
+   "due": "2026-12-23T11:50:57+08:00",
+   "reps": 2,
+   "lapses": 0,
+   "last": "2026-12-22T11:50:57+08:00",
+   "last_grade": "good"
+  },
+  "D02": {
    "state": "learning",
    "ease": 2.35,
    "interval": 0,
-   "due": "2026-12-22T11:46:57+08:00",
+   "due": "2026-12-22T11:50:24+08:00",
    "reps": 1,
    "lapses": 0,
-   "last": "2026-12-22T11:36:57+08:00",
+   "last": "2026-12-22T11:40:24+08:00",
    "last_grade": "hard"
-  },
-  "D02": {
-   "state": "new",
-   "ease": 2.5,
-   "interval": 0,
-   "due": null,
-   "reps": 0,
-   "lapses": 0,
-   "last": null,
-   "last_grade": null
   },
   "D03": {
    "state": "new",
@@ -2343,6 +2343,36 @@
    "last_grade": null
   },
   "G134": {
+   "state": "review",
+   "ease": 2.5,
+   "interval": 1,
+   "due": "2026-12-23T11:39:05+08:00",
+   "reps": 1,
+   "lapses": 0,
+   "last": "2026-12-22T11:39:05+08:00",
+   "last_grade": "good"
+  },
+  "G135": {
+   "state": "review",
+   "ease": 2.5,
+   "interval": 1,
+   "due": "2026-12-23T11:48:30+08:00",
+   "reps": 1,
+   "lapses": 0,
+   "last": "2026-12-22T11:48:30+08:00",
+   "last_grade": "good"
+  },
+  "G136": {
+   "state": "new",
+   "ease": 2.5,
+   "interval": 0,
+   "due": null,
+   "reps": 0,
+   "lapses": 0,
+   "last": null,
+   "last_grade": null
+  },
+  "G137": {
    "state": "new",
    "ease": 2.5,
    "interval": 0,
@@ -2829,6 +2859,34 @@
    "grade": "hard",
    "interval": 0,
    "state": "learning"
+  },
+  {
+   "t": "2026-12-22T11:39:05+08:00",
+   "id": "G134",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2026-12-22T11:40:24+08:00",
+   "id": "D02",
+   "grade": "hard",
+   "interval": 0,
+   "state": "learning"
+  },
+  {
+   "t": "2026-12-22T11:48:30+08:00",
+   "id": "G135",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2026-12-22T11:50:57+08:00",
+   "id": "D01",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
   }
  ]
 }
