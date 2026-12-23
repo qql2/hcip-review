@@ -73,8 +73,8 @@ def save_state(st):
     STATE_FILE.write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
-def autopush(min_interval_sec=600):
-    """定时备份：最多每 10 分钟把复习进度 commit + push 到 GitHub 私有仓库。
+def autopush(min_interval_sec=86400):
+    """定时备份：最多每 1 天把复习进度 commit + push 到 GitHub 私有仓库。
     失败不抛出（下次评分时重试），可通过环境变量 NO_AUTOPUSH=1 关闭。"""
     import os
     import subprocess
@@ -180,11 +180,19 @@ def schedule(entry, grade, t):
     return e
 
 
+def is_single_question(q):
+    """一题一问：题干里只有一个问号，且不含「分别 / 各自」这类一次问多点的情况。"""
+    if q.count("？") + q.count("?") > 1:
+        return False
+    return not any(k in q for k in ("分别", "各自"))
+
+
 def cmd_due(args):
     meta, cards = load_cards()
     st = load_state(cards)
     t = now()
     cand = []
+    multi = 0
     for c in cards:
         e = st["cards"][c["id"]]
         if not is_due(e, t):
@@ -193,6 +201,11 @@ def cmd_due(args):
         kids = c.get("children") or []
         if kids and not all(st["cards"].get(k, {}).get("state") == "review" for k in kids):
             continue
+        # 一题一问：默认不抽一题多问的卡，等拆成单问细卡后再复习
+        if not is_single_question(c["q"]):
+            multi += 1
+            if not getattr(args, "allow_multi", False):
+                continue
         cand.append((c, e))
     # 排序：到期复习卡在前；新卡里考纲内(core)在前、了解类(aux)在后
     cand.sort(key=lambda ce: (
@@ -214,7 +227,7 @@ def cmd_due(args):
                            "q": c["q"], "a": c["a"], "state": e["state"]} for c, e in out],
                          ensure_ascii=False, indent=1))
         return
-    print(f"到期卡片 {len(out)} 张（含新卡 {new_used} 张）")
+    print(f"到期卡片 {len(out)} 张（含新卡 {new_used} 张，其中多问卡 {multi} 张）" + ("" if getattr(args, "allow_multi", False) else "；多问卡已跳过，待拆成单问卡"))
     for c, e in out:
         print(f"[{c['id']}] ({c['deck']} / {c['tag']}) {c['q']}  <{e['state']}>")
 
@@ -326,6 +339,7 @@ def main():
     d.add_argument("--new", type=int, default=10, help="本次最多带入的新卡数量，默认 10")
     d.add_argument("--limit", type=int, default=0, help="最多列出多少张，0 表示不限")
     d.add_argument("--json", action="store_true")
+    d.add_argument("--allow-multi", action="store_true", help="允许列出一题多问的卡（默认跳过）")
     d.set_defaults(func=cmd_due)
 
     s = sub.add_parser("show", help="查看卡片正反面")
