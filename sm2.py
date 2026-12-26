@@ -212,12 +212,22 @@ def cmd_due(args):
         0 if ce[1]["state"] != "new" else 1,
         0 if ce[0].get("tier", "core") == "core" else 1,
     ))
-    out, new_used = [], 0
+    # 新卡分两类限量的原因：拆分卡考的是已学过的点，只是问得更细，不需要慢慢消化；
+    # 真正没讲过的新内容一天塞太多记不牢，所以保持低上限。
+    def is_split(c):
+        return c["deck"] == "07 细颗粒·易错点" or "拆" in (c.get("note") or "")
+
+    out, new_used, split_used = [], 0, 0
     for c, e in cand:
         if e["state"] == "new":
-            if new_used >= args.new:
-                continue
-            new_used += 1
+            if is_split(c):
+                if split_used >= args.new_split:
+                    continue
+                split_used += 1
+            else:
+                if new_used >= args.new:
+                    continue
+                new_used += 1
         out.append((c, e))
         if args.limit and len(out) >= args.limit:
             break
@@ -227,7 +237,8 @@ def cmd_due(args):
                            "q": c["q"], "a": c["a"], "state": e["state"]} for c, e in out],
                          ensure_ascii=False, indent=1))
         return
-    print(f"到期卡片 {len(out)} 张（含新卡 {new_used} 张，其中多问卡 {multi} 张）" + ("" if getattr(args, "allow_multi", False) else "；多问卡已跳过，待拆成单问卡"))
+    print(f"到期卡片 {len(out)} 张（含新内容卡 {new_used} 张、拆分复习卡 {split_used} 张；另有 {multi} 张多问卡"
+          + ("）" if getattr(args, "allow_multi", False) else "已跳过，待拆成单问卡）"))
     for c, e in out:
         print(f"[{c['id']}] ({c['deck']} / {c['tag']}) {c['q']}  <{e['state']}>")
 
@@ -337,6 +348,8 @@ def main():
 
     d = sub.add_parser("due", help="列出到期卡片")
     d.add_argument("--new", type=int, default=10, help="本次最多带入的新卡数量，默认 10")
+    d.add_argument("--new-split", dest="new_split", type=int, default=30,
+                   help="本次最多带入的拆分复习卡数量（考的是已学过的点），默认 30")
     d.add_argument("--limit", type=int, default=0, help="最多列出多少张，0 表示不限")
     d.add_argument("--json", action="store_true")
     d.add_argument("--allow-multi", action="store_true", help="允许列出一题多问的卡（默认跳过）")

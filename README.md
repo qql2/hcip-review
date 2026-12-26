@@ -22,7 +22,8 @@
 ```bash
 python3 pull_once.py                # 节流拉取远端（距上次超过 30 分钟才联网）
 python3 pull_once.py 86400          # 自定义间隔（秒），如 1 天
-python3 sm2.py due --new 10          # 列出到期卡片（含最多 10 张新卡，自动节流拉取）
+python3 sm2.py due                   # 列出到期卡片（新内容卡最多 10 张、拆分复习卡最多 30 张，自动节流拉取）
+python3 sm2.py due --new 15 --new-split 0   # 自定义上限
 python3 sm2.py show B03              # 看某张卡答案
 python3 sm2.py grade B03 good        # 评分：again / hard / good / easy
 python3 sm2.py stats                 # 统计与到期预测
