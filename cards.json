@@ -10,7 +10,8 @@
    "05 OSPF特殊区域及其他特性.pptx",
    "01 IGP高级特性.pptx",
    "03 IPv6路由.pptx",
-   "用户笔记《OSPF 新增知识笔记》（2026-12-21 补充）"
+   "用户笔记《OSPF 新增知识笔记》（2026-12-21 补充）",
+   "notes/lesson-02-bgp.md（2026-12-26 第 2 课笔记）"
   ]
  },
  "cards": [
@@ -4905,6 +4906,519 @@
    "a": "display ospfv3 peer（邻居）、display ospfv3 lsdb（LSDB）、display ospfv3 routing（路由）。",
    "tier": "core",
    "note": "2026-12-26 从 F11 拆出的单问卡。易混：前缀是 display ospfv3，别写成 v2 的 display ospf。"
+  },
+  {
+   "id": "BGP001",
+   "deck": "08 BGP核心知识",
+   "tag": "概述",
+   "q": "BGP 属于哪一类路由协议？它传递的是什么信息？",
+   "a": "AS 之间的外部网关协议（EGP），属于路径矢量协议，传递的是去往某个网段的完整路径（经过哪些 AS）。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP002",
+   "deck": "08 BGP核心知识",
+   "tag": "概述",
+   "q": "BGP 使用什么协议承载报文？端口号是多少？",
+   "a": "使用 TCP 承载，端口号 179。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP003",
+   "deck": "08 BGP核心知识",
+   "tag": "概述",
+   "q": "BGP 的邻居是自动发现的吗？",
+   "a": "不是。BGP 邻居必须手工指定，并且去往邻居地址的路由要先存在。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP004",
+   "deck": "08 BGP核心知识",
+   "tag": "概述",
+   "q": "BGP 邻居建立后，路由是周期性整表刷新吗？",
+   "a": "不是。建立邻居时发送整表，之后只发送增量更新；平时靠 Keepalive 保活。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP005",
+   "deck": "08 BGP核心知识",
+   "tag": "概述",
+   "q": "华为设备上 BGP 路由的优先级是多少？",
+   "a": "EBGP 和 IBGP 都是 255。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP006",
+   "deck": "08 BGP核心知识",
+   "tag": "报文",
+   "q": "BGP 有哪五种报文？",
+   "a": "Open、Update、Notification、Keepalive、Route-Refresh。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP007",
+   "deck": "08 BGP核心知识",
+   "tag": "报文",
+   "q": "BGP 的 Notification 报文有什么作用？",
+   "a": "检测到错误时报告错误并断开邻居关系。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP008",
+   "deck": "08 BGP核心知识",
+   "tag": "报文",
+   "q": "BGP 的 Route-Refresh 报文有什么作用？",
+   "a": "不断开邻居，请求对端重新发送路由，用于路由策略变化后刷新。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP009",
+   "deck": "08 BGP核心知识",
+   "tag": "报文",
+   "q": "华为设备上 BGP 的 Keepalive 和 Hold Time 默认值是多少？",
+   "a": "Keepalive 60 秒，Hold Time 180 秒。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP010",
+   "deck": "08 BGP核心知识",
+   "tag": "表项",
+   "q": "查看 BGP 邻居状态、BGP 路由表分别用什么命令？",
+   "a": "display bgp peer 看邻居；display bgp routing-table 看 BGP 路由表。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP011",
+   "deck": "08 BGP核心知识",
+   "tag": "邻居",
+   "q": "EBGP 邻居和 IBGP 邻居的区别是什么？",
+   "a": "EBGP 是不同 AS 之间的邻居，默认 TTL 为 1，要求直连；IBGP 是同一 AS 内的邻居，可以多跳，常用 Loopback 建邻居。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP012",
+   "deck": "08 BGP核心知识",
+   "tag": "邻居",
+   "q": "EBGP 邻居默认 TTL 是多少？用 Loopback 建 EBGP 邻居要加什么配置？",
+   "a": "默认 TTL 为 1；需要配置 peer x.x.x.x ebgp-max-hop 放开跳数限制。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP013",
+   "deck": "08 BGP核心知识",
+   "tag": "邻居",
+   "q": "按顺序说出 BGP 邻居的六种状态。",
+   "a": "Idle → Connect → Active → OpenSent → OpenConfirm → Established。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP014",
+   "deck": "08 BGP核心知识",
+   "tag": "邻居",
+   "q": "BGP 邻居停在 Active 状态，最可能是什么原因？",
+   "a": "TCP 连接建立不起来：去往邻居的路由不通、对端没有配置自己、认证失败。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP015",
+   "deck": "08 BGP核心知识",
+   "tag": "邻居",
+   "q": "BGP 邻居停在 OpenSent 状态，最可能是什么原因？",
+   "a": "Open 报文参数不匹配：AS 号配置错误，或两端 Router ID 相同。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP016",
+   "deck": "08 BGP核心知识",
+   "tag": "邻居",
+   "q": "建立 BGP 邻居时，对两端的 Router ID 有什么要求？",
+   "a": "两端的 BGP Router ID 不能相同。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP017",
+   "deck": "08 BGP核心知识",
+   "tag": "邻居",
+   "q": "建立 IBGP 邻居时使用 Loopback 地址，需要额外配置什么？",
+   "a": "peer x.x.x.x connect-interface LoopBack0，指定建立连接的源接口。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP018",
+   "deck": "08 BGP核心知识",
+   "tag": "路由通告",
+   "q": "用 network 命令向 BGP 通告一条路由需要满足哪两个条件？",
+   "a": "该路由已经存在于 IP 路由表中；掩码与 network 命令中的掩码完全一致。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP019",
+   "deck": "08 BGP核心知识",
+   "tag": "路由通告",
+   "q": "BGP 路由的三种产生方式是什么？",
+   "a": "network 通告、import-route 引入、aggregate 聚合。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP020",
+   "deck": "08 BGP核心知识",
+   "tag": "路由通告",
+   "q": "BGP 只把什么样的路由发给邻居？",
+   "a": "只把最优的、且下一跳可达的路由发给邻居。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP021",
+   "deck": "08 BGP核心知识",
+   "tag": "路由通告",
+   "q": "路由器从 EBGP 邻居学到一条路由，会发给哪些邻居？",
+   "a": "会发给所有邻居，包括 IBGP 和 EBGP 邻居。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP022",
+   "deck": "08 BGP核心知识",
+   "tag": "路由通告",
+   "q": "路由器从 IBGP 邻居学到一条路由，会发给哪些邻居？",
+   "a": "只发给 EBGP 邻居，不发给其他 IBGP 邻居。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP023",
+   "deck": "08 BGP核心知识",
+   "tag": "路由通告",
+   "q": "什么是 IBGP 水平分割？它带来什么问题？",
+   "a": "从 IBGP 邻居学到的路由不再传给其他 IBGP 邻居。它用于防环，代价是 AS 内部 IBGP 邻居必须全互联，n 台设备需要 n(n-1)/2 条会话。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP024",
+   "deck": "08 BGP核心知识",
+   "tag": "路由通告",
+   "q": "BGP 向 EBGP 邻居通告路由时，下一跳怎么变化？",
+   "a": "下一跳改为通告方自己的地址。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP025",
+   "deck": "08 BGP核心知识",
+   "tag": "路由通告",
+   "q": "BGP 向 IBGP 邻居通告路由时，下一跳默认怎么处理？可能出什么问题？",
+   "a": "默认保持不变。IBGP 邻居学到的下一跳可能是不可达的地址，导致路由无效，需要在通告方配置 peer x.x.x.x next-hop-local。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP026",
+   "deck": "08 BGP核心知识",
+   "tag": "路径属性",
+   "q": "BGP 路径属性分为哪四类？",
+   "a": "公认必遵、公认任意、可选过渡、可选非过渡。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP027",
+   "deck": "08 BGP核心知识",
+   "tag": "路径属性",
+   "q": "三个公认必遵属性是什么？",
+   "a": "AS_PATH、NEXT_HOP、ORIGIN。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP028",
+   "deck": "08 BGP核心知识",
+   "tag": "路径属性",
+   "q": "LOCAL_PREF 和 COMMUNITY 分别属于哪一类属性？",
+   "a": "LOCAL_PREF 是公认任意；COMMUNITY 是可选过渡。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP029",
+   "deck": "08 BGP核心知识",
+   "tag": "路径属性",
+   "q": "PrefVal 属性有什么特点？",
+   "a": "华为私有属性，只在本设备上有效，不传给任何邻居，选路时最先比较，越大越优。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP030",
+   "deck": "08 BGP核心知识",
+   "tag": "路径属性",
+   "q": "LOCAL_PREF 的默认值是多少？越大越优还是越小越优？",
+   "a": "默认 100，越大越优。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP031",
+   "deck": "08 BGP核心知识",
+   "tag": "路径属性",
+   "q": "LOCAL_PREF 会传给 EBGP 邻居吗？",
+   "a": "不会，它只在 IBGP 邻居之间传递，只影响本 AS 内的出口选择。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP032",
+   "deck": "08 BGP核心知识",
+   "tag": "路径属性",
+   "q": "AS_PATH 属性有什么作用？",
+   "a": "记录去往目的网络经过的 AS，用于防环和选路，越短越优。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP033",
+   "deck": "08 BGP核心知识",
+   "tag": "路径属性",
+   "q": "路由器收到一条 AS_PATH 里含自己 AS 号的路由，会怎么处理？",
+   "a": "丢弃这条路由，防止产生 AS 间环路。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP034",
+   "deck": "08 BGP核心知识",
+   "tag": "路径属性",
+   "q": "ORIGIN 属性有哪三种取值？优先顺序如何？",
+   "a": "IGP（i）、EGP（e）、Incomplete（?）；i 优于 e 优于 ?。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP035",
+   "deck": "08 BGP核心知识",
+   "tag": "路径属性",
+   "q": "用 import-route 引入 BGP 的路由，ORIGIN 属性是什么？",
+   "a": "Incomplete（?）。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP036",
+   "deck": "08 BGP核心知识",
+   "tag": "路径属性",
+   "q": "MED 属性的作用是什么？越大越优还是越小越优？",
+   "a": "告诉邻居 AS 进入本 AS 时优选哪个入口；越小越优。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP037",
+   "deck": "08 BGP核心知识",
+   "tag": "路径属性",
+   "q": "MED 默认在什么范围的路由之间比较？",
+   "a": "只在来自同一个相邻 AS 的路由之间比较，并且只传给相邻 AS。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP038",
+   "deck": "08 BGP核心知识",
+   "tag": "路径属性",
+   "q": "BGP 三个公认团体属性是什么？",
+   "a": "no-export、no-advertise、no-export-subconfed。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP039",
+   "deck": "08 BGP核心知识",
+   "tag": "路径属性",
+   "q": "no-export 和 no-advertise 的区别是什么？",
+   "a": "no-export 不传出本 AS；no-advertise 不传给任何邻居。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP040",
+   "deck": "08 BGP核心知识",
+   "tag": "路径属性",
+   "q": "BGP 默认会把团体属性发给邻居吗？需要什么配置？",
+   "a": "默认不发，需要配置 peer x.x.x.x advertise-community。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP041",
+   "deck": "08 BGP核心知识",
+   "tag": "路由优选",
+   "q": "BGP 选路最先比较的两个属性是什么？",
+   "a": "PrefVal，然后 LOCAL_PREF，两者都是越大越优。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP042",
+   "deck": "08 BGP核心知识",
+   "tag": "路由优选",
+   "q": "BGP 选路中，PrefVal 和 LOCAL_PREF 之后比较什么？",
+   "a": "本地始发的路由优先于从对等体学来的路由；本地始发中手动聚合 > 自动聚合 > network > import-route。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP043",
+   "deck": "08 BGP核心知识",
+   "tag": "路由优选",
+   "q": "BGP 选路中 AS_PATH、ORIGIN、MED 的比较规则分别是什么？",
+   "a": "AS_PATH 越短越优；ORIGIN i > e > ?；MED 越小越优。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP044",
+   "deck": "08 BGP核心知识",
+   "tag": "路由优选",
+   "q": "BGP 选路中，EBGP 学来的路由和 IBGP 学来的路由哪个优先？",
+   "a": "EBGP 学来的优先。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP045",
+   "deck": "08 BGP核心知识",
+   "tag": "路由优选",
+   "q": "BGP 选路最后两条比较什么？",
+   "a": "先比较 Router ID，小者优先；Router ID 相同时比较对等体地址，小者优先。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP046",
+   "deck": "08 BGP核心知识",
+   "tag": "路由优选",
+   "q": "按顺序说出 BGP 选路的前六条规则。",
+   "a": "PrefVal 最大 → LOCAL_PREF 最大 → 本地始发优先 → AS_PATH 最短 → ORIGIN（i > e > ?）→ MED 最小。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP047",
+   "deck": "08 BGP核心知识",
+   "tag": "路由反射器",
+   "q": "路由反射器解决了什么问题？",
+   "a": "IBGP 水平分割要求 AS 内 IBGP 全互联，n 台设备需要 n(n-1)/2 条会话；RR 把从一个 IBGP 邻居学到的路由反射给其他 IBGP 邻居，打破这个限制。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP048",
+   "deck": "08 BGP核心知识",
+   "tag": "路由反射器",
+   "q": "RR 从 Client 学到路由后，会反射给谁？",
+   "a": "反射给所有邻居：其他 Client、Non-Client 和 EBGP 邻居。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP049",
+   "deck": "08 BGP核心知识",
+   "tag": "路由反射器",
+   "q": "RR 从 Non-Client 学到路由后，会反射给谁？",
+   "a": "只反射给 Client 和 EBGP 邻居，不反射给其他 Non-Client，因为 Non-Client 之间本来就是全互联的。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP050",
+   "deck": "08 BGP核心知识",
+   "tag": "路由反射器",
+   "q": "路由反射器用哪两个属性防环？",
+   "a": "ORIGINATOR_ID 和 CLUSTER_LIST。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP051",
+   "deck": "08 BGP核心知识",
+   "tag": "路由反射器",
+   "q": "CLUSTER_LIST 是怎么防环的？",
+   "a": "路由每经过一个集群，RR 就把自己的集群 ID 追加进列表；设备发现列表里含自己的集群 ID 就丢弃该路由。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP052",
+   "deck": "08 BGP核心知识",
+   "tag": "路由反射器",
+   "q": "把一个 IBGP 邻居配置为 RR 的客户端，用什么命令？",
+   "a": "peer x.x.x.x reflect-client。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP053",
+   "deck": "08 BGP核心知识",
+   "tag": "配置",
+   "q": "修改 BGP 默认 LOCAL_PREF 的命令是什么？",
+   "a": "在 BGP 视图下 default local-preference 200。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP054",
+   "deck": "08 BGP核心知识",
+   "tag": "配置",
+   "q": "修改 BGP 入方向路由策略后，怎样让对端重发路由？",
+   "a": "refresh bgp all import。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP055",
+   "deck": "08 BGP核心知识",
+   "tag": "MP-BGP",
+   "q": "MP-BGP 扩展了什么，使 BGP 能承载 IPv6、VPN 等多种路由？",
+   "a": "在 BGP 中加入了地址族字段，同一套邻居机制可以承载多种地址族的路由。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP056",
+   "deck": "08 BGP核心知识",
+   "tag": "MP-BGP",
+   "q": "BGP 用于传递 IPv6 单播路由时通常叫什么？",
+   "a": "BGP4+。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+  },
+  {
+   "id": "BGP057",
+   "deck": "08 BGP核心知识",
+   "tag": "MP-BGP",
+   "q": "BGP EVPN 主要用来解决什么问题？",
+   "a": "用 MP-BGP 传递主机 MAC 和 IP 前缀的可达信息，解决数据中心大二层场景下传统二层网络难以扩展的问题，常与 VXLAN 配合使用。",
+   "tier": "core",
+   "note": "2026-12-26 第 2 课 BGP 笔记建卡"
   }
  ]
 }
