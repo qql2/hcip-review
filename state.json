@@ -4524,13 +4524,13 @@
   },
   "G161": {
    "state": "review",
-   "ease": 2.2,
+   "ease": 2.0500000000000003,
    "interval": 1,
-   "due": "2026-12-24T20:58:19+08:00",
-   "reps": 4,
+   "due": "2026-12-27T15:02:24+08:00",
+   "reps": 5,
    "lapses": 0,
-   "last": "2026-12-23T20:58:19+08:00",
-   "last_grade": "good"
+   "last": "2026-12-26T15:02:24+08:00",
+   "last_grade": "hard"
   },
   "G162": {
    "state": "review",
@@ -4753,6 +4753,16 @@
    "last_grade": "good"
   },
   "G184": {
+   "state": "new",
+   "ease": 2.5,
+   "interval": 0,
+   "due": null,
+   "reps": 0,
+   "lapses": 0,
+   "last": null,
+   "last_grade": null
+  },
+  "G185": {
    "state": "new",
    "ease": 2.5,
    "interval": 0,
@@ -6043,6 +6053,13 @@
    "id": "G160",
    "grade": "good",
    "interval": 2,
+   "state": "review"
+  },
+  {
+   "t": "2026-12-26T15:02:24+08:00",
+   "id": "G161",
+   "grade": "hard",
+   "interval": 1,
    "state": "review"
   }
  ]
