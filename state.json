@@ -4535,21 +4535,21 @@
   "G162": {
    "state": "review",
    "ease": 2.5,
-   "interval": 1,
-   "due": "2026-12-23T23:26:29+08:00",
-   "reps": 1,
+   "interval": 2,
+   "due": "2026-12-28T15:17:17+08:00",
+   "reps": 2,
    "lapses": 0,
-   "last": "2026-12-22T23:26:29+08:00",
+   "last": "2026-12-26T15:17:17+08:00",
    "last_grade": "good"
   },
   "G163": {
    "state": "review",
    "ease": 2.5,
-   "interval": 1,
-   "due": "2026-12-23T23:25:50+08:00",
-   "reps": 1,
+   "interval": 2,
+   "due": "2026-12-28T15:17:40+08:00",
+   "reps": 2,
    "lapses": 0,
-   "last": "2026-12-22T23:25:50+08:00",
+   "last": "2026-12-26T15:17:40+08:00",
    "last_grade": "good"
   },
   "G164": {
@@ -4605,11 +4605,11 @@
   "G169": {
    "state": "review",
    "ease": 2.35,
-   "interval": 1,
-   "due": "2026-12-24T12:49:00+08:00",
-   "reps": 2,
+   "interval": 2,
+   "due": "2026-12-28T15:18:12+08:00",
+   "reps": 3,
    "lapses": 0,
-   "last": "2026-12-23T12:49:00+08:00",
+   "last": "2026-12-26T15:18:12+08:00",
    "last_grade": "good"
   },
   "G170": {
@@ -4653,14 +4653,14 @@
    "last_grade": null
   },
   "G174": {
-   "state": "relearning",
+   "state": "review",
    "ease": 2.3,
    "interval": 1,
-   "due": "2026-12-26T15:06:02+08:00",
-   "reps": 2,
+   "due": "2026-12-27T15:18:26+08:00",
+   "reps": 3,
    "lapses": 1,
-   "last": "2026-12-26T14:56:02+08:00",
-   "last_grade": "again"
+   "last": "2026-12-26T15:18:26+08:00",
+   "last_grade": "good"
   },
   "G175": {
    "state": "review",
@@ -6069,6 +6069,34 @@
    "t": "2026-12-26T15:02:24+08:00",
    "id": "G161",
    "grade": "hard",
+   "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2026-12-26T15:17:17+08:00",
+   "id": "G162",
+   "grade": "good",
+   "interval": 2,
+   "state": "review"
+  },
+  {
+   "t": "2026-12-26T15:17:40+08:00",
+   "id": "G163",
+   "grade": "good",
+   "interval": 2,
+   "state": "review"
+  },
+  {
+   "t": "2026-12-26T15:18:12+08:00",
+   "id": "G169",
+   "grade": "good",
+   "interval": 2,
+   "state": "review"
+  },
+  {
+   "t": "2026-12-26T15:18:26+08:00",
+   "id": "G174",
+   "grade": "good",
    "interval": 1,
    "state": "review"
   }
