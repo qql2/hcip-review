@@ -20,7 +20,9 @@
 ## 一、命令行调度（对话式复习的后台）
 
 ```bash
-python3 sm2.py due --new 10          # 列出到期卡片（含最多 10 张新卡）
+python3 pull_once.py                # 节流拉取远端（距上次超过 30 分钟才联网）
+python3 pull_once.py 86400          # 自定义间隔（秒），如 1 天
+python3 sm2.py due --new 10          # 列出到期卡片（含最多 10 张新卡，自动节流拉取）
 python3 sm2.py show B03              # 看某张卡答案
 python3 sm2.py grade B03 good        # 评分：again / hard / good / easy
 python3 sm2.py stats                 # 统计与到期预测

@@ -362,6 +362,15 @@ def main():
     r.set_defaults(func=cmd_reset)
 
     args = p.parse_args()
+
+    # 节流拉取：距上次 pull 超过 AUTO_PULL_INTERVAL 秒才真正联网（默认 30 分钟）
+    if args.cmd != "reset":
+        try:
+            r = subprocess.run([sys.executable, str(BASE / "pull_once.py")], cwd=BASE,
+                               timeout=70, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except Exception:
+            pass
+
     args.func(args)
 
 
