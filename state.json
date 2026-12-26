@@ -4475,11 +4475,11 @@
   "G156": {
    "state": "review",
    "ease": 2.5,
-   "interval": 1,
-   "due": "2026-12-23T22:27:16+08:00",
-   "reps": 1,
+   "interval": 2,
+   "due": "2026-12-28T14:59:07+08:00",
+   "reps": 2,
    "lapses": 0,
-   "last": "2026-12-22T22:27:16+08:00",
+   "last": "2026-12-26T14:59:07+08:00",
    "last_grade": "good"
   },
   "G157": {
@@ -6030,6 +6030,13 @@
    "grade": "again",
    "interval": 1,
    "state": "relearning"
+  },
+  {
+   "t": "2026-12-26T14:59:07+08:00",
+   "id": "G156",
+   "grade": "good",
+   "interval": 2,
+   "state": "review"
   }
  ]
 }
