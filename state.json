@@ -995,12 +995,12 @@
   "N17": {
    "state": "review",
    "ease": 2.2,
-   "interval": 1,
-   "due": "2026-12-26T12:41:25+08:00",
-   "reps": 3,
+   "interval": 2,
+   "due": "2026-12-28T12:42:55+08:00",
+   "reps": 4,
    "lapses": 0,
-   "last": "2026-12-25T12:41:25+08:00",
-   "last_grade": "hard"
+   "last": "2026-12-26T12:42:55+08:00",
+   "last_grade": "good"
   },
   "N18": {
    "state": "new",
@@ -2425,11 +2425,11 @@
   "G143": {
    "state": "review",
    "ease": 2.5,
-   "interval": 2,
-   "due": "2026-12-25T20:57:12+08:00",
-   "reps": 2,
+   "interval": 5,
+   "due": "2026-12-31T12:39:59+08:00",
+   "reps": 3,
    "lapses": 0,
-   "last": "2026-12-23T20:57:12+08:00",
+   "last": "2026-12-26T12:39:59+08:00",
    "last_grade": "good"
   },
   "G144": {
@@ -4375,21 +4375,21 @@
   "G148": {
    "state": "review",
    "ease": 2.5,
-   "interval": 1,
-   "due": "2026-12-23T21:47:51+08:00",
-   "reps": 2,
+   "interval": 2,
+   "due": "2026-12-28T12:40:28+08:00",
+   "reps": 3,
    "lapses": 0,
-   "last": "2026-12-22T21:47:51+08:00",
+   "last": "2026-12-26T12:40:28+08:00",
    "last_grade": "good"
   },
   "SE05_1": {
    "state": "review",
    "ease": 2.5,
-   "interval": 1,
-   "due": "2026-12-23T22:14:02+08:00",
-   "reps": 2,
+   "interval": 2,
+   "due": "2026-12-28T12:41:18+08:00",
+   "reps": 3,
    "lapses": 0,
-   "last": "2026-12-22T22:14:02+08:00",
+   "last": "2026-12-26T12:41:18+08:00",
    "last_grade": "good"
   },
   "SE05_2": {
@@ -4405,21 +4405,21 @@
   "G149": {
    "state": "review",
    "ease": 2.5,
-   "interval": 1,
-   "due": "2026-12-23T21:55:21+08:00",
-   "reps": 1,
+   "interval": 2,
+   "due": "2026-12-28T12:41:41+08:00",
+   "reps": 2,
    "lapses": 0,
-   "last": "2026-12-22T21:55:21+08:00",
+   "last": "2026-12-26T12:41:41+08:00",
    "last_grade": "good"
   },
   "G150": {
    "state": "review",
    "ease": 2.5,
-   "interval": 1,
-   "due": "2026-12-23T22:08:41+08:00",
-   "reps": 1,
+   "interval": 2,
+   "due": "2026-12-28T12:43:29+08:00",
+   "reps": 2,
    "lapses": 0,
-   "last": "2026-12-22T22:08:41+08:00",
+   "last": "2026-12-26T12:43:29+08:00",
    "last_grade": "good"
   },
   "G151": {
@@ -5931,6 +5931,48 @@
    "id": "F01",
    "grade": "hard",
    "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2026-12-26T12:39:59+08:00",
+   "id": "G143",
+   "grade": "good",
+   "interval": 5,
+   "state": "review"
+  },
+  {
+   "t": "2026-12-26T12:40:28+08:00",
+   "id": "G148",
+   "grade": "good",
+   "interval": 2,
+   "state": "review"
+  },
+  {
+   "t": "2026-12-26T12:41:18+08:00",
+   "id": "SE05_1",
+   "grade": "good",
+   "interval": 2,
+   "state": "review"
+  },
+  {
+   "t": "2026-12-26T12:41:41+08:00",
+   "id": "G149",
+   "grade": "good",
+   "interval": 2,
+   "state": "review"
+  },
+  {
+   "t": "2026-12-26T12:42:55+08:00",
+   "id": "N17",
+   "grade": "good",
+   "interval": 2,
+   "state": "review"
+  },
+  {
+   "t": "2026-12-26T12:43:29+08:00",
+   "id": "G150",
+   "grade": "good",
+   "interval": 2,
    "state": "review"
   }
  ]
