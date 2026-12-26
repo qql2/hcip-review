@@ -1007,7 +1007,8 @@
    "tag": "认证",
    "q": "OSPFv3 如何实现认证？",
    "a": "报文头已移除认证字段，可使用 IPv6 的 IPsec 认证与安全处理，也可通过 OSPFv3 自身机制完成报文认证。",
-   "tier": "core"
+   "tier": "core",
+   "note": "助记（2026-12-26）：v3 报文头删掉 v2 那套固定认证字段（AuType + Authentication）→ 默认交 IPv6 IPsec（AH/ESP）；不想用 IPsec 的环境，用 RFC 7166 的 Authentication Trailer 挂在报文尾部做可选认证。两条并行路径，不是删了又加回来。"
   },
   {
    "id": "F13",
@@ -4877,6 +4878,33 @@
    "a": "不会。链路本地地址只在本链路有效，既不会被路由器转发，也不会被改写成别的地址，出了本链路就不可达。跨网络走的是接口上另一个全球单播地址，属于各自不同的地址，不存在地址转换：IPv6 没有 NAT，路由过程中源、目的地址不变。",
    "tier": "core",
    "note": "2026-12-26 用户问「出了链路是不是转成公网地址」后补卡"
+  },
+  {
+   "id": "F11_1",
+   "deck": "07 细颗粒·易错点",
+   "tag": "配置",
+   "q": "启动 OSPFv3 进程并指定 Router ID 的命令怎么写？",
+   "a": "系统视图下 ospfv3 1 进入 OSPFv3 进程视图，再 router-id x.x.x.x 指定 Router ID。",
+   "tier": "core",
+   "note": "2026-12-26 从 F11 拆出的单问卡。易混：v3 必须手工指定 Router ID，不指定进程无法运行，不会自动选举。"
+  },
+  {
+   "id": "F11_2",
+   "deck": "07 细颗粒·易错点",
+   "tag": "配置",
+   "q": "接口下启用 OSPFv3 并划入区域的命令怎么写？",
+   "a": "接口视图下 ospfv3 1 area 1 [instance n]（一条命令，进程号在前、区域号在后）。",
+   "tier": "core",
+   "note": "2026-12-26 从 F11 拆出的单问卡。易混：v3 是在接口视图下启用，不是像 v2 那样在区域视图用 network 网段声明。"
+  },
+  {
+   "id": "F11_3",
+   "deck": "07 细颗粒·易错点",
+   "tag": "配置",
+   "q": "OSPFv3 的三条查看命令是什么？",
+   "a": "display ospfv3 peer（邻居）、display ospfv3 lsdb（LSDB）、display ospfv3 routing（路由）。",
+   "tier": "core",
+   "note": "2026-12-26 从 F11 拆出的单问卡。易混：前缀是 display ospfv3，别写成 v2 的 display ospf。"
   }
  ]
 }

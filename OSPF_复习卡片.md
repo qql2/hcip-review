@@ -1,6 +1,6 @@
 # 华为认证 · OSPF 间隔复习卡组
 
-> 共 478 张卡片 · 来源：《华为认证培训》OSPF 系列课件 · 生成于 2026-12-26T15:12:07+08:00
+> 共 481 张卡片 · 来源：《华为认证培训》OSPF 系列课件 · 生成于 2026-12-26T16:27:57+08:00
 
 ## 01 OSPF基础（24 张）
 
@@ -133,7 +133,7 @@
 | F09 | OSPFv3 的 3 类、4 类 LSA 叫什么？与 v2 的对应关系？ | 3 类叫 Inter-Area-Prefix-LSA（0x2003，对应 Network Summary-LSA）；4 类叫 Inter-Area-Router-LSA（0x2004，对应 ASBR-Summary-LSA）；5 类 AS-External-LSA 名称相同。 |  |
 | F10 | OSPFv3 的 LSA 头部和 LS Type 有什么变化？ | 去掉了 Options 字段；LS Type 扩展为 2 字节（U 位：未知 LSA 处理；S2/S1：泛洪范围；Function Code 13 bit：LSA 类型）。三元组（LS Type、Link State ID、Advertising Router）仍唯一标识 LSA。 |  |
 | F11 | OSPFv3 基础配置命令有哪些？ | ospfv3 1 → router-id x.x.x.x；接口下 ospfv3 1 area 1 [instance n]；查看 display ospfv3 peer / display ospfv3 lsdb / display ospfv3 routing。 |  |
-| F12 | OSPFv3 如何实现认证？ | 报文头已移除认证字段，可使用 IPv6 的 IPsec 认证与安全处理，也可通过 OSPFv3 自身机制完成报文认证。 |  |
+| F12 | OSPFv3 如何实现认证？ | 报文头已移除认证字段，可使用 IPv6 的 IPsec 认证与安全处理，也可通过 OSPFv3 自身机制完成报文认证。 | 助记（2026-12-26）：v3 报文头删掉 v2 那套固定认证字段（AuType + Authentication）→ 默认交 IPv6 IPsec（AH/ESP）；不想用 IPsec 的环境，用 RFC 7166 的 Authentication Trailer 挂在报文尾部做可选认证。两条并行路径，不是删了又加回来。 |
 | F13 | OSPFv3 的 Router-LSA 和 Network-LSA 相比 v2 有什么变化？ | 只描述拓扑，不再携带地址/掩码：Router-LSA 的链路由 Link Type、Interface ID、Neighbor Interface ID、Neighbor Router ID 描述；Network-LSA 删除 Network Mask，仅用相连路由器的 Router ID 描述网段。 |  |
 | SF08_1 | OSPFv3 相比 OSPFv2 新增的 Link-LSA（0x0008）的作用是什么？ | Link-LSA（0x0008）：在本链路内通告接口链路本地地址、IPv6 前缀列表等。 | 从 F08 拆出的单问卡 |
 | SF08_2 | OSPFv3 相比 OSPFv2 新增的 Intra-Area-Prefix-LSA（0x2009）的作用是什么？ | Intra-Area-Prefix-LSA（0x2009）：描述区域内 IPv6 前缀（网段信息），只在区域内传播。 | 从 F08 拆出的单问卡 |
@@ -196,7 +196,7 @@
 | SN10_1 | abr-summary 减少的是哪里的 Type 3 LSA？ | 减少其他区域 LSDB 中的 Type 3 数量。 | 从 N10 拆出的单问卡 |
 | SN10_2 | abr-summary 会减少本区域的 Type 1/2 LSA 吗？ | 不减少本区域的 Type 1/2。 | 从 N10 拆出的单问卡 |
 
-## 07 细颗粒·易错点（314 张）
+## 07 细颗粒·易错点（317 张）
 
 | ID | 问题 | 答案 | 备注 |
 |---|---|---|---|
@@ -514,3 +514,6 @@
 | G184 | OSPFv3 与 OSPFv2 的网络类型一致吗？ | 一致。OSPFv3 仍支持 Broadcast、NBMA、P2P、P2MP 四种网络类型，DR/BDR 选举规则也沿用 v2。 | 2026-12-26 用户答 F01 漏「网络类型」后拆卡 |
 | G185 | 链路本地地址是「固定地址」吗？它和 127.0.0.1 有什么区别？ | 不是固定地址。链路本地地址是本链路内专用的地址：接口开 IPv6 后按接口自动生成，同一台路由器不同接口通常各不相同，只在本链路有效、不会被转发到别的链路。127.0.0.1 是本机回环地址，永远指向设备自己、与接口无关。 | 2026-12-26 用户答 G161 时误认为链路本地地址是固定地址（类比 127.0.0.1）后补卡 |
 | G186 | 链路本地地址出了本链路会变成公网 IPv6 地址吗？跨网络用什么地址？ | 不会。链路本地地址只在本链路有效，既不会被路由器转发，也不会被改写成别的地址，出了本链路就不可达。跨网络走的是接口上另一个全球单播地址，属于各自不同的地址，不存在地址转换：IPv6 没有 NAT，路由过程中源、目的地址不变。 | 2026-12-26 用户问「出了链路是不是转成公网地址」后补卡 |
+| F11_1 | 启动 OSPFv3 进程并指定 Router ID 的命令怎么写？ | 系统视图下 ospfv3 1 进入 OSPFv3 进程视图，再 router-id x.x.x.x 指定 Router ID。 | 2026-12-26 从 F11 拆出的单问卡。易混：v3 必须手工指定 Router ID，不指定进程无法运行，不会自动选举。 |
+| F11_2 | 接口下启用 OSPFv3 并划入区域的命令怎么写？ | 接口视图下 ospfv3 1 area 1 [instance n]（一条命令，进程号在前、区域号在后）。 | 2026-12-26 从 F11 拆出的单问卡。易混：v3 是在接口视图下启用，不是像 v2 那样在区域视图用 network 网段声明。 |
+| F11_3 | OSPFv3 的三条查看命令是什么？ | display ospfv3 peer（邻居）、display ospfv3 lsdb（LSDB）、display ospfv3 routing（路由）。 | 2026-12-26 从 F11 拆出的单问卡。易混：前缀是 display ospfv3，别写成 v2 的 display ospf。 |
