@@ -3,7 +3,7 @@
 基于知识库「华为认证培训」中的 OSPF 系列课件与用户笔记《OSPF 新增知识笔记》整理。
 目标：通过 HCIP 认证（HCIP-Datacom-Core，H12-821）。
 
-> 备份仓库：`github.com/qql2/hcip-review`（私有）。评分触发自动备份，最多每 1 天推送一次（`sm2.py` 中 `autopush` 间隔 86400 秒）。
+> 备份仓库：`github.com/qql2/hcip-review`（公开，2026-12-27 改）。评分触发自动备份，最多每 1 天推送一次（`sm2.py` 中 `autopush` 间隔 86400 秒）。
 
 ## 文件说明
 
