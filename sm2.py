@@ -3,7 +3,7 @@
 """OSPF 间隔复习调度器（Anki 风格 SM-2 简化版）
 
 用法：
-  python3 sm2.py due [--new N] [--limit N] [--json]   列出当前到期卡片
+  python3 sm2.py due [过滤/限量参数] [--json]          列出当前到期卡片（默认不限量）
   python3 sm2.py show <id>                             查看某张卡片的正反面
   python3 sm2.py grade <id> <again|hard|good|easy>      对一张卡评分并更新调度
   python3 sm2.py stats                                  查看总体统计与到期预测
@@ -187,58 +187,95 @@ def is_single_question(q):
     return not any(k in q for k in ("分别", "各自"))
 
 
+def is_split(c):
+    """细颗粒拆分卡：考的是已学过的点，只是问得更细。"""
+    return c["deck"] == "07 细颗粒·易错点" or "拆" in (c.get("note") or "")
+
+
+def card_kinds(c):
+    ks = {"content" if not is_split(c) else "split"}
+    if c.get("children"):
+        ks.add("parent")
+    if not is_single_question(c["q"]):
+        ks.add("multi")
+    return ks
+
+
 def cmd_due(args):
     meta, cards = load_cards()
     st = load_state(cards)
     t = now()
+    states = set(args.state.split(",")) if args.state else None
+    kinds = set(args.kind.split(",")) if args.kind else None
     cand = []
     multi = 0
+    waiting = 0
     for c in cards:
         e = st["cards"][c["id"]]
         if not is_due(e, t):
             continue
-        # 综合卡（已拆分出细颗粒卡的父卡）：等所有细卡都进入复习(已过关)后，才轮到它
-        kids = c.get("children") or []
-        if kids and not all(st["cards"].get(k, {}).get("state") == "review" for k in kids):
+        # 可选过滤：由调用方（对话式复习的 AI / 用户）按需组合，默认全部放行
+        if states and e["state"] not in states:
             continue
-        # 一题一问：默认不抽一题多问的卡，等拆成单问细卡后再复习
-        if not is_single_question(c["q"]):
+        if args.tier and c.get("tier", "core") != args.tier:
+            continue
+        if args.deck and args.deck not in c["deck"]:
+            continue
+        if args.tag and args.tag not in (c.get("tag") or ""):
+            continue
+        ks = card_kinds(c)
+        if kinds and "all" not in kinds and not (ks & kinds):
+            continue
+        # 综合卡（已拆分出细颗粒卡的父卡）：默认等所有细卡都进入复习(已过关)后才轮到它；
+        # --include-waiting 或明确 --kind parent 时，按调用方要求强制抽出
+        kids = c.get("children") or []
+        force_parent = args.include_waiting or (kinds and "parent" in kinds)
+        if kids and not force_parent and not all(st["cards"].get(k, {}).get("state") == "review" for k in kids):
+            waiting += 1
+            continue
+        # 一题一问：默认不抽一题多问的卡；--allow-multi 或明确 --kind multi 时抽出
+        if "multi" in ks and not (args.allow_multi or (kinds and "multi" in kinds)):
             multi += 1
-            if not getattr(args, "allow_multi", False):
-                continue
+            continue
         cand.append((c, e))
     # 排序：到期复习卡在前；新卡里考纲内(core)在前、了解类(aux)在后
     cand.sort(key=lambda ce: (
         0 if ce[1]["state"] != "new" else 1,
         0 if ce[0].get("tier", "core") == "core" else 1,
     ))
-    # 新卡分两类限量的原因：拆分卡考的是已学过的点，只是问得更细，不需要慢慢消化；
-    # 真正没讲过的新内容一天塞太多记不牢，所以保持低上限。
-    def is_split(c):
-        return c["deck"] == "07 细颗粒·易错点" or "拆" in (c.get("note") or "")
-
+    # 默认不限量；--new / --new-split / --limit 的 0 都表示「不限」，由对话式复习按需限量
     out, new_used, split_used = [], 0, 0
     for c, e in cand:
         if e["state"] == "new":
             if is_split(c):
-                if split_used >= args.new_split:
+                if args.new_split and split_used >= args.new_split:
                     continue
                 split_used += 1
             else:
-                if new_used >= args.new:
+                if args.new and new_used >= args.new:
                     continue
                 new_used += 1
         out.append((c, e))
         if args.limit and len(out) >= args.limit:
             break
+    filters = []
+    if states: filters.append("state=" + ",".join(sorted(states)))
+    if kinds: filters.append("kind=" + ",".join(sorted(kinds)))
+    if args.deck: filters.append("deck~" + args.deck)
+    if args.tier: filters.append("tier=" + args.tier)
+    if args.tag: filters.append("tag~" + args.tag)
+    if args.limit: filters.append("limit=" + str(args.limit))
+    if args.new: filters.append("new<=" + str(args.new))
+    if args.new_split: filters.append("new-split<=" + str(args.new_split))
+    fdesc = ("；筛选 " + " ".join(filters)) if filters else "；无筛选，不限量"
     if args.json:
         print(json.dumps([{"id": c["id"], "deck": c["deck"], "tag": c["tag"],
-                           "tier": c.get("tier", "core"),
+                           "tier": c.get("tier", "core"), "kinds": sorted(card_kinds(c)),
                            "q": c["q"], "a": c["a"], "state": e["state"]} for c, e in out],
                          ensure_ascii=False, indent=1))
         return
-    print(f"到期卡片 {len(out)} 张（含新内容卡 {new_used} 张、拆分复习卡 {split_used} 张；另有 {multi} 张多问卡"
-          + ("）" if getattr(args, "allow_multi", False) else "已跳过，待拆成单问卡）"))
+    print(f"到期卡片 {len(out)} 张（新内容卡 {new_used}、拆分细卡 {split_used}"
+          f"；跳过 {multi} 张多问卡、{waiting} 张待细卡过关的综合卡）{fdesc}")
     for c, e in out:
         print(f"[{c['id']}] ({c['deck']} / {c['tag']}) {c['q']}  <{e['state']}>")
 
@@ -346,11 +383,18 @@ def main():
     p = argparse.ArgumentParser(description="OSPF 间隔复习调度器")
     sub = p.add_subparsers(dest="cmd", required=True)
 
-    d = sub.add_parser("due", help="列出到期卡片")
-    d.add_argument("--new", type=int, default=10, help="本次最多带入的新卡数量，默认 10")
-    d.add_argument("--new-split", dest="new_split", type=int, default=30,
-                   help="本次最多带入的拆分复习卡数量（考的是已学过的点），默认 30")
+    d = sub.add_parser("due", help="列出到期卡片（默认不限量，可用过滤参数按需抽卡）")
+    d.add_argument("--new", type=int, default=0, help="最多带入的真新内容卡数量，0=不限（默认）")
+    d.add_argument("--new-split", dest="new_split", type=int, default=0,
+                   help="最多带入的拆分细卡数量，0=不限（默认）")
     d.add_argument("--limit", type=int, default=0, help="最多列出多少张，0 表示不限")
+    d.add_argument("--state", help="只抽指定状态，逗号分隔：new,learning,relearning,review")
+    d.add_argument("--deck", help="只抽牌组名含此串的卡，如 '05 OSPFv3' / 'BGP'")
+    d.add_argument("--tier", choices=["core", "aux"], help="只抽指定考纲分层")
+    d.add_argument("--tag", help="只抽标签含此串的卡")
+    d.add_argument("--kind", help="只抽类型，逗号分隔：content,split,parent,multi,all")
+    d.add_argument("--include-waiting", action="store_true",
+                   help="连细卡未过关的综合卡也抽出（与 --kind parent 等效）")
     d.add_argument("--json", action="store_true")
     d.add_argument("--allow-multi", action="store_true", help="允许列出一题多问的卡（默认跳过）")
     d.set_defaults(func=cmd_due)
