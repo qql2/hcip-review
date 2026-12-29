@@ -5491,6 +5491,15 @@
       "q": "AS 内不跑 BGP 的路由器要访问外部网段，有哪两条出路？",
       "a": "二选一：① 在它上面配兜底路由（静态缺省/汇总，或由上游 ASBR 用 OSPF default-route-advertise 下发缺省），匹配不到内部明细的包按缺省接力到边界 Speaker；② 把它配成 IBGP Speaker（peer 指向 RR 并加 reflect-client，或全互联），让它本地有外部明细，再用 IGP 递归到边界的下一跳。BGP 只跟 Speaker 说话，不会把路由分发给非 BGP 设备，也不重分发外部明细进 IGP；若既不跑 BGP 又无任何兜底条目，包到它当场丢。",
       "note": "2026-12-29 对话推导补充（非课件原句）：非 BGP 设备的两条出路"
+    },
+    {
+      "id": "G190",
+      "deck": "07 细颗粒·易错点",
+      "tag": "BGP术语",
+      "tier": "core",
+      "q": "什么是 BGP Speaker（与 BGP Peer 的关系）？",
+      "a": "Speaker 就是配置了 BGP 协议、会用 TCP 179 发送 BGP 报文并通告/接收路由的路由器；两台 Speaker 手工互指、建立起 BGP 会话后，就互称 BGP Peer（对等体/邻居），按 AS 是否相同分为 EBGP Peer 和 IBGP Peer。Speaker 是身份、Peer 是关系：它不是像 OSPF 的 DR/ABR/ASBR 那样由协议自动选举出来的，而是管理员手工配置决定的；同一台物理设备可同时是 BGP Speaker 和 OSPF ASBR，但两者是不同协议的身份，别混叫。BGP 只跟 Speaker 说话，普通 OSPF 路由器不是 Speaker。",
+      "note": "2026-12-29 对话补充：用户原句「Speaker 就是配了 BGP 协议的路由器，两台 Speaker 建了会话就叫互为 Peer」"
     }
   ]
 }

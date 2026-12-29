@@ -5461,6 +5461,16 @@
    "lapses": 0,
    "last": null,
    "last_grade": null
+  },
+  "G190": {
+   "state": "new",
+   "ease": 2.5,
+   "interval": 0,
+   "due": null,
+   "reps": 0,
+   "lapses": 0,
+   "last": null,
+   "last_grade": null
   }
  },
  "log": [
