@@ -5473,6 +5473,24 @@
       "tag": "IPv6基础",
       "tier": "core",
       "note": "2026-12-28 对话补充：地址块/全局前缀概念"
+    },
+    {
+      "id": "G188",
+      "deck": "07 细颗粒·易错点",
+      "tag": "缺省路由",
+      "tier": "core",
+      "q": "用 default-route-advertise 下发缺省路由，需要给区域内每台路由器逐台配置吗？",
+      "a": "不需要。在边界 ASBR（常与 EBGP Speaker 同一台设备）的 OSPF 进程下配一次即可：它产生一条 5 类 ASE LSA（0.0.0.0/0）在 OSPF 域内泛洪，区域内每台路由器跑完 SPF 各自把缺省装进路由表，下一跳指向 ASBR，去 ASBR 的路靠区域内路由或 4 类 LSA 递归；链路变了随 OSPF 重收敛自动换路。前提：本机路由表已有有效缺省，否则加 always；Stub/Totally Stub 由 ABR 用 3 类下发，NSSA 用 nssa default-route-advertise 产生 7 类。它只下发一条兜底，不分发外部明细。",
+      "note": "2026-12-29 对话补充：一键下发缺省的机制（对应 E14/SE14_1/D13/SD12_1）"
+    },
+    {
+      "id": "G189",
+      "deck": "07 细颗粒·易错点",
+      "tag": "BGP与IGP分工",
+      "tier": "core",
+      "q": "AS 内不跑 BGP 的路由器要访问外部网段，有哪两条出路？",
+      "a": "二选一：① 在它上面配兜底路由（静态缺省/汇总，或由上游 ASBR 用 OSPF default-route-advertise 下发缺省），匹配不到内部明细的包按缺省接力到边界 Speaker；② 把它配成 IBGP Speaker（peer 指向 RR 并加 reflect-client，或全互联），让它本地有外部明细，再用 IGP 递归到边界的下一跳。BGP 只跟 Speaker 说话，不会把路由分发给非 BGP 设备，也不重分发外部明细进 IGP；若既不跑 BGP 又无任何兜底条目，包到它当场丢。",
+      "note": "2026-12-29 对话推导补充（非课件原句）：非 BGP 设备的两条出路"
     }
   ]
 }
