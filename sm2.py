@@ -292,6 +292,8 @@ def cmd_show(args):
     print("A:", c["a"])
     if c.get("mnemonic"):
         print("助记:", c["mnemonic"])
+    if c.get("example"):
+        print("例:", c["example"])
     if c.get("note"):
         print("提示:", c["note"])
 
@@ -368,6 +370,8 @@ def cmd_export_md(args):
             q = c["q"].replace("|", "\\|")
             a = c["a"].replace("|", "\\|")
             n = (c.get("note") or "").replace("|", "\\|")
+            if c.get("example"):
+                n += " 例: " + c["example"].replace("|", "\\|").replace("\n", "<br>")
             lines.append(f"| {c['id']} | {q} | {a} | {n} |")
         lines.append("")
     path.write_text("\n".join(lines), encoding="utf-8")
