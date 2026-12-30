@@ -290,6 +290,8 @@ def cmd_show(args):
     print(f"[{c['id']}] {c['deck']} / {c['tag']}")
     print("Q:", c["q"])
     print("A:", c["a"])
+    if c.get("mnemonic"):
+        print("助记:", c["mnemonic"])
     if c.get("note"):
         print("提示:", c["note"])
 

@@ -5058,7 +5058,8 @@
       "q": "建立 IBGP 邻居时使用 Loopback 地址，需要额外配置什么？",
       "a": "peer x.x.x.x connect-interface LoopBack0，指定建立连接的源接口。",
       "tier": "core",
-      "note": "2026-12-26 第 2 课 BGP 笔记建卡"
+      "note": "2026-12-26 第 2 课 BGP 笔记建卡；2026-12-30 对话补充：按用户要求追加一句话口诀助记（命令逐词解释后）",
+      "mnemonic": "peer 选邻居、地址指对端、connect-interface 定源、LoopBack0 给那个稳如老狗的源 IP。"
     },
     {
       "id": "BGP018",
