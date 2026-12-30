@@ -5509,6 +5509,15 @@
       "q": "BGP 邻居因 Notification 断连后，从该邻居学来的路由会怎么处理？",
       "a": "因果是「检测到错误触发 Notification」，不是 Notification 触发错误：本机只向出问题那一个 peer 发 Notification 报错并断开 TCP 179 会话、退回 Idle，Notification 不广播。随后本机删除 BGP 表里「从该 peer 学到」的全部路由（BGP 路由无老化刷新，谁通告谁撤回、邻居断即失效）；若这些路由曾转发给其他 peer，就给那些 peer 发 Update，在 Withdrawn Routes 字段列出被撤前缀——发给其他 peer 的是 Update 带撤销，不是 Notification。若同一前缀还有备用路径（另一 EBGP 出口、RR 反射来的另一条），本机重新选路切过去，FIB 只换下一跳，前缀不消失也不对外撤销（BGP020）。对比 OSPF：邻居断靠 LSA 泛洪 + SPF 重算，LSA 用 LS Age/MaxAge 老化；BGP 无老化机制，全靠 Update 显式撤销。",
       "note": "2026-12-29 对话补充：Notification 断连后的路由撤销链（错误→Notification→删路由→Update撤销/重选路）"
+    },
+    {
+      "id": "G192",
+      "deck": "07 细颗粒·易错点",
+      "tag": "Loopback",
+      "tier": "core",
+      "q": "Loopback 接口是唯一的吗？在什么范围内唯一？",
+      "a": "不唯一，要分三层看：① 接口编号（LoopBack 0/1…）只在一台设备内唯一，不同设备可重号；② Loopback 的 IP 地址在「一个 IGP/路由域（通常本 AS）」内必须唯一——因为它会被 OSPF 通告出去当“到这台设备的稳定身份证”，BGP 路由下一跳常写边界的 Loopback、各 Speaker 靠 OSPF 递归到它，若域内两台配了同一 IP，会算出等价路导致下一跳递归歧义、包可能绕去错边界；唯一性实际边界=OSPF/IS-IS 泛洪范围，跨 AS/跨公司可重复（靠地址规划保证，协议不查重，不是全球唯一）。③ 拿它当 Router ID 时唯一范围收紧到协议域：OSPFv2 Router ID 在 OSPF 域内唯一（取 Loopback 最大 IP）、OSPFv3 Router ID 在 AS 内唯一且须手工指定、BGP Router ID 两端不能相同（相同则卡 OpenSent），且 BGP 选路最后用 Router ID 小的做 tie-break，重复会破坏该比较。一句话：编号=设备内唯一，IP=IGP 域内唯一，派生的 Router ID=协议域/AS 内唯一。",
+      "note": "2026-12-29 对话补充：Loopback 唯一性三层范围；关键前提是撞 IP 会破坏 BGP 下一跳的 IGP 递归"
     }
   ]
 }
