@@ -14,6 +14,7 @@
 | `sm2.py` | 调度器命令行工具（到期查询 / 评分 / 统计 / 导出） |
 | `OSPF_复习卡片.md` | 卡片清单，方便打印或快速浏览 |
 | `README.md` | 本说明 |
+| `MEMORY.md` | 仓库记忆：讲解视角、回复节奏等长期偏好（跨会话生效） |
 
 > 浏览器复习器相关文件（player.html / build_player.py / ospf_review.html）已按用户要求删除，现在只用对话式复习。
 
@@ -64,6 +65,7 @@ python3 sm2.py due --tier aux --allow-multi --limit 10  # 了解类 / 多问卡�
 ## 二、间隔规则（简化 SM-2）
 
 > 讲解/解释类回答遵循 `personal-explainer` Skill（见 /sandbox/workspace/skills/personal-explainer/SKILL.md）。
+> 陌生知识点一律从**发明者/设计者角度**切入（设计难题 → 解法 → 代价边界 → 一句话收口），详见 `MEMORY.md`。
 
 | 评分 | 新卡 | 复习中 |
 |---|---|---|
