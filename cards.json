@@ -5500,6 +5500,15 @@
       "q": "什么是 BGP Speaker（与 BGP Peer 的关系）？",
       "a": "Speaker 就是配置了 BGP 协议、会用 TCP 179 发送 BGP 报文并通告/接收路由的路由器；两台 Speaker 手工互指、建立起 BGP 会话后，就互称 BGP Peer（对等体/邻居），按 AS 是否相同分为 EBGP Peer 和 IBGP Peer。Speaker 是身份、Peer 是关系：它不是像 OSPF 的 DR/ABR/ASBR 那样由协议自动选举出来的，而是管理员手工配置决定的；同一台物理设备可同时是 BGP Speaker 和 OSPF ASBR，但两者是不同协议的身份，别混叫。BGP 只跟 Speaker 说话，普通 OSPF 路由器不是 Speaker。",
       "note": "2026-12-29 对话补充：用户原句「Speaker 就是配了 BGP 协议的路由器，两台 Speaker 建了会话就叫互为 Peer」"
+    },
+    {
+      "id": "G191",
+      "deck": "07 细颗粒·易错点",
+      "tag": "路由通告",
+      "tier": "core",
+      "q": "BGP 邻居因 Notification 断连后，从该邻居学来的路由会怎么处理？",
+      "a": "因果是「检测到错误触发 Notification」，不是 Notification 触发错误：本机只向出问题那一个 peer 发 Notification 报错并断开 TCP 179 会话、退回 Idle，Notification 不广播。随后本机删除 BGP 表里「从该 peer 学到」的全部路由（BGP 路由无老化刷新，谁通告谁撤回、邻居断即失效）；若这些路由曾转发给其他 peer，就给那些 peer 发 Update，在 Withdrawn Routes 字段列出被撤前缀——发给其他 peer 的是 Update 带撤销，不是 Notification。若同一前缀还有备用路径（另一 EBGP 出口、RR 反射来的另一条），本机重新选路切过去，FIB 只换下一跳，前缀不消失也不对外撤销（BGP020）。对比 OSPF：邻居断靠 LSA 泛洪 + SPF 重算，LSA 用 LS Age/MaxAge 老化；BGP 无老化机制，全靠 Update 显式撤销。",
+      "note": "2026-12-29 对话补充：Notification 断连后的路由撤销链（错误→Notification→删路由→Update撤销/重选路）"
     }
   ]
 }
