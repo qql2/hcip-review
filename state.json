@@ -793,44 +793,44 @@
    "last_grade": null
   },
   "F10": {
-   "state": "learning",
+   "state": "review",
    "ease": 2.35,
-   "interval": 0,
-   "due": "2026-12-27T23:44:25+08:00",
-   "reps": 2,
+   "interval": 1,
+   "due": "2027-01-02T14:09:19+08:00",
+   "reps": 3,
    "lapses": 0,
-   "last": "2026-12-27T23:34:25+08:00",
-   "last_grade": "hard"
+   "last": "2027-01-01T14:09:19+08:00",
+   "last_grade": "good"
   },
   "F11": {
-   "state": "learning",
+   "state": "review",
    "ease": 2.2,
-   "interval": 0,
-   "due": "2026-12-27T23:46:36+08:00",
-   "reps": 2,
+   "interval": 1,
+   "due": "2027-01-02T14:10:20+08:00",
+   "reps": 3,
    "lapses": 0,
-   "last": "2026-12-27T23:36:36+08:00",
-   "last_grade": "hard"
+   "last": "2027-01-01T14:10:20+08:00",
+   "last_grade": "good"
   },
   "F12": {
    "state": "review",
    "ease": 2.5,
-   "interval": 1,
-   "due": "2026-12-28T23:39:13+08:00",
-   "reps": 2,
+   "interval": 2,
+   "due": "2027-01-03T14:10:52+08:00",
+   "reps": 3,
    "lapses": 0,
-   "last": "2026-12-27T23:39:13+08:00",
+   "last": "2027-01-01T14:10:52+08:00",
    "last_grade": "good"
   },
   "F13": {
-   "state": "learning",
+   "state": "review",
    "ease": 2.35,
-   "interval": 0,
-   "due": "2026-12-27T23:55:33+08:00",
-   "reps": 2,
+   "interval": 1,
+   "due": "2027-01-02T14:15:04+08:00",
+   "reps": 3,
    "lapses": 0,
-   "last": "2026-12-27T23:45:33+08:00",
-   "last_grade": "hard"
+   "last": "2027-01-01T14:15:04+08:00",
+   "last_grade": "good"
   },
   "N01": {
    "state": "new",
@@ -844,13 +844,13 @@
   },
   "N02": {
    "state": "learning",
-   "ease": 2.5,
+   "ease": 2.35,
    "interval": 0,
-   "due": "2026-12-26T16:37:56+08:00",
-   "reps": 1,
+   "due": "2027-01-01T14:24:05+08:00",
+   "reps": 2,
    "lapses": 0,
-   "last": "2026-12-26T16:27:56+08:00",
-   "last_grade": "again"
+   "last": "2027-01-01T14:14:05+08:00",
+   "last_grade": "hard"
   },
   "N03": {
    "state": "new",
@@ -956,10 +956,10 @@
    "state": "learning",
    "ease": 2.5,
    "interval": 0,
-   "due": "2026-12-26T16:37:56+08:00",
-   "reps": 1,
+   "due": "2027-01-01T14:25:47+08:00",
+   "reps": 2,
    "lapses": 0,
-   "last": "2026-12-26T16:27:56+08:00",
+   "last": "2027-01-01T14:15:47+08:00",
    "last_grade": "again"
   },
   "N14": {
@@ -973,14 +973,14 @@
    "last_grade": null
   },
   "N15": {
-   "state": "learning",
+   "state": "review",
    "ease": 2.5,
-   "interval": 0,
-   "due": "2026-12-26T16:37:56+08:00",
-   "reps": 1,
+   "interval": 1,
+   "due": "2027-01-02T14:16:34+08:00",
+   "reps": 2,
    "lapses": 0,
-   "last": "2026-12-26T16:27:56+08:00",
-   "last_grade": "again"
+   "last": "2027-01-01T14:16:34+08:00",
+   "last_grade": "good"
   },
   "N16": {
    "state": "new",
@@ -995,21 +995,21 @@
   "N17": {
    "state": "review",
    "ease": 2.2,
-   "interval": 2,
-   "due": "2026-12-28T12:42:55+08:00",
-   "reps": 4,
+   "interval": 4,
+   "due": "2027-01-05T14:18:00+08:00",
+   "reps": 5,
    "lapses": 0,
-   "last": "2026-12-26T12:42:55+08:00",
+   "last": "2027-01-01T14:18:00+08:00",
    "last_grade": "good"
   },
   "N18": {
    "state": "review",
    "ease": 2.5,
-   "interval": 1,
-   "due": "2026-12-27T16:27:56+08:00",
-   "reps": 1,
+   "interval": 2,
+   "due": "2027-01-03T14:18:18+08:00",
+   "reps": 2,
    "lapses": 0,
-   "last": "2026-12-26T16:27:56+08:00",
+   "last": "2027-01-01T14:18:18+08:00",
    "last_grade": "good"
   },
   "G01": {
@@ -1333,7 +1333,7 @@
    "last_grade": null
   },
   "G33": {
-   "state": "new",
+   "state": "suspended",
    "ease": 2.5,
    "interval": 0,
    "due": null,
@@ -1885,11 +1885,11 @@
   "G88": {
    "state": "review",
    "ease": 2.5,
-   "interval": 5,
-   "due": "2026-12-30T13:26:53+08:00",
-   "reps": 3,
+   "interval": 12,
+   "due": "2027-01-13T14:19:13+08:00",
+   "reps": 4,
    "lapses": 0,
-   "last": "2026-12-25T13:26:53+08:00",
+   "last": "2027-01-01T14:19:13+08:00",
    "last_grade": "good"
   },
   "G89": {
@@ -7018,6 +7018,76 @@
    "id": "F03",
    "grade": "good",
    "interval": 5,
+   "state": "review"
+  },
+  {
+   "t": "2027-01-01T14:09:19+08:00",
+   "id": "F10",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2027-01-01T14:10:20+08:00",
+   "id": "F11",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2027-01-01T14:10:52+08:00",
+   "id": "F12",
+   "grade": "good",
+   "interval": 2,
+   "state": "review"
+  },
+  {
+   "t": "2027-01-01T14:14:05+08:00",
+   "id": "N02",
+   "grade": "hard",
+   "interval": 0,
+   "state": "learning"
+  },
+  {
+   "t": "2027-01-01T14:15:04+08:00",
+   "id": "F13",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2027-01-01T14:15:47+08:00",
+   "id": "N13",
+   "grade": "again",
+   "interval": 0,
+   "state": "learning"
+  },
+  {
+   "t": "2027-01-01T14:16:34+08:00",
+   "id": "N15",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2027-01-01T14:18:00+08:00",
+   "id": "N17",
+   "grade": "good",
+   "interval": 4,
+   "state": "review"
+  },
+  {
+   "t": "2027-01-01T14:18:18+08:00",
+   "id": "N18",
+   "grade": "good",
+   "interval": 2,
+   "state": "review"
+  },
+  {
+   "t": "2027-01-01T14:19:13+08:00",
+   "id": "G88",
+   "grade": "good",
+   "interval": 12,
    "state": "review"
   }
  ]

@@ -130,6 +130,8 @@ def autopush(min_interval_sec=86400):
 
 
 def is_due(entry, t):
+    if entry["state"] == "suspended":
+        return False
     if entry["state"] == "new":
         return True
     if not entry.get("due"):
