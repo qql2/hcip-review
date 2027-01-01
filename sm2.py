@@ -96,15 +96,26 @@ def autopush(min_interval_sec=86400):
                        check=False, timeout=20,
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         token = os.environ.get("GH_TOKEN", "")
+        if not token:
+            # 环境变量没有时，从本机凭证中心取（只走 stdout，不打印）
+            try:
+                r = subprocess.run(["cred", "get", "github.gh"], capture_output=True, text=True, timeout=15)
+                if r.returncode == 0:
+                    token = r.stdout.strip()
+            except Exception:
+                token = ""
+        env = dict(os.environ)
+        if token:
+            env["GH_TOKEN"] = token
         url = f"https://x-access-token:{token}@github.com/qql2/hcip-review.git" if token else "origin"
         p = subprocess.run(["git", "-c", "credential.helper=", "push", "-q", url, "main"], cwd=BASE,
-                           timeout=60, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                           timeout=60, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=env)
         ok = p.returncode == 0
         if not ok:
             # git push 连不上 github.com 时，用 GitHub Contents API 兜底上传
             try:
                 q = subprocess.run([sys.executable, str(BASE / "sync_via_api.py")], cwd=BASE,
-                                   timeout=240, capture_output=True, text=True)
+                                   timeout=240, capture_output=True, text=True, env=env)
                 out = q.stdout or ""
                 ok = q.returncode == 0 and "ERR" not in out and "done:" in out
             except Exception:
