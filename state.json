@@ -145,11 +145,11 @@
   "B15": {
    "state": "review",
    "ease": 2.35,
-   "interval": 1,
-   "due": "2026-12-22T15:47:24+08:00",
-   "reps": 3,
+   "interval": 2,
+   "due": "2027-01-03T15:04:13+08:00",
+   "reps": 4,
    "lapses": 0,
-   "last": "2026-12-21T15:47:24+08:00",
+   "last": "2027-01-01T15:04:13+08:00",
    "last_grade": "good"
   },
   "B16": {
@@ -1223,14 +1223,14 @@
    "last_grade": null
   },
   "G22": {
-   "state": "learning",
+   "state": "review",
    "ease": 2.35,
-   "interval": 0,
-   "due": "2027-01-01T15:02:01+08:00",
-   "reps": 1,
+   "interval": 1,
+   "due": "2027-01-02T15:03:35+08:00",
+   "reps": 2,
    "lapses": 0,
-   "last": "2027-01-01T14:52:01+08:00",
-   "last_grade": "hard"
+   "last": "2027-01-01T15:03:35+08:00",
+   "last_grade": "good"
   },
   "G23": {
    "state": "new",
@@ -1263,14 +1263,14 @@
    "last_grade": "good"
   },
   "G26": {
-   "state": "learning",
+   "state": "review",
    "ease": 2.35,
-   "interval": 0,
-   "due": "2027-01-01T15:03:14+08:00",
-   "reps": 1,
+   "interval": 1,
+   "due": "2027-01-02T15:04:11+08:00",
+   "reps": 2,
    "lapses": 0,
-   "last": "2027-01-01T14:53:14+08:00",
-   "last_grade": "hard"
+   "last": "2027-01-01T15:04:11+08:00",
+   "last_grade": "good"
   },
   "G27": {
    "state": "review",
@@ -1423,14 +1423,14 @@
    "last_grade": "again"
   },
   "G42": {
-   "state": "new",
-   "ease": 2.5,
+   "state": "learning",
+   "ease": 2.35,
    "interval": 0,
-   "due": null,
-   "reps": 0,
+   "due": "2027-01-01T15:11:10+08:00",
+   "reps": 1,
    "lapses": 0,
-   "last": null,
-   "last_grade": null
+   "last": "2027-01-01T15:01:10+08:00",
+   "last_grade": "hard"
   },
   "G43": {
    "state": "new",
@@ -1473,24 +1473,24 @@
    "last_grade": null
   },
   "G47": {
-   "state": "new",
+   "state": "learning",
    "ease": 2.5,
    "interval": 0,
-   "due": null,
-   "reps": 0,
+   "due": "2027-01-01T15:11:33+08:00",
+   "reps": 1,
    "lapses": 0,
-   "last": null,
-   "last_grade": null
+   "last": "2027-01-01T15:01:33+08:00",
+   "last_grade": "again"
   },
   "G48": {
-   "state": "new",
+   "state": "review",
    "ease": 2.5,
-   "interval": 0,
-   "due": null,
-   "reps": 0,
+   "interval": 1,
+   "due": "2027-01-02T15:03:22+08:00",
+   "reps": 1,
    "lapses": 0,
-   "last": null,
-   "last_grade": null
+   "last": "2027-01-01T15:03:22+08:00",
+   "last_grade": "good"
   },
   "G49": {
    "state": "new",
@@ -4813,264 +4813,264 @@
    "last_grade": "good"
   },
   "BGP001": {
-   "state": "new",
+   "state": "review",
    "ease": 2.5,
-   "interval": 0,
-   "due": null,
-   "reps": 0,
+   "interval": 1,
+   "due": "2027-01-03T00:23:56+08:00",
+   "reps": 2,
    "lapses": 0,
-   "last": null,
-   "last_grade": null
+   "last": "2027-01-02T00:23:56+08:00",
+   "last_grade": "good"
   },
   "BGP002": {
-   "state": "new",
+   "state": "review",
    "ease": 2.5,
-   "interval": 0,
-   "due": null,
-   "reps": 0,
+   "interval": 1,
+   "due": "2027-01-02T15:06:35+08:00",
+   "reps": 1,
    "lapses": 0,
-   "last": null,
-   "last_grade": null
+   "last": "2027-01-01T15:06:35+08:00",
+   "last_grade": "good"
   },
   "BGP003": {
-   "state": "new",
+   "state": "review",
    "ease": 2.5,
-   "interval": 0,
-   "due": null,
-   "reps": 0,
+   "interval": 1,
+   "due": "2027-01-02T15:07:01+08:00",
+   "reps": 1,
    "lapses": 0,
-   "last": null,
-   "last_grade": null
+   "last": "2027-01-01T15:07:01+08:00",
+   "last_grade": "good"
   },
   "BGP004": {
-   "state": "new",
+   "state": "review",
    "ease": 2.5,
-   "interval": 0,
-   "due": null,
-   "reps": 0,
+   "interval": 1,
+   "due": "2027-01-03T00:24:18+08:00",
+   "reps": 2,
    "lapses": 0,
-   "last": null,
-   "last_grade": null
+   "last": "2027-01-02T00:24:18+08:00",
+   "last_grade": "good"
   },
   "BGP005": {
-   "state": "new",
+   "state": "review",
    "ease": 2.5,
-   "interval": 0,
-   "due": null,
-   "reps": 0,
+   "interval": 1,
+   "due": "2027-01-03T00:24:28+08:00",
+   "reps": 2,
    "lapses": 0,
-   "last": null,
-   "last_grade": null
+   "last": "2027-01-02T00:24:28+08:00",
+   "last_grade": "good"
   },
   "BGP006": {
-   "state": "new",
-   "ease": 2.5,
-   "interval": 0,
-   "due": null,
-   "reps": 0,
+   "state": "review",
+   "ease": 2.35,
+   "interval": 1,
+   "due": "2027-01-03T00:24:45+08:00",
+   "reps": 2,
    "lapses": 0,
-   "last": null,
-   "last_grade": null
+   "last": "2027-01-02T00:24:45+08:00",
+   "last_grade": "good"
   },
   "BGP007": {
-   "state": "new",
+   "state": "review",
    "ease": 2.5,
-   "interval": 0,
-   "due": null,
-   "reps": 0,
+   "interval": 1,
+   "due": "2027-01-03T00:02:09+08:00",
+   "reps": 1,
    "lapses": 0,
-   "last": null,
-   "last_grade": null
+   "last": "2027-01-02T00:02:09+08:00",
+   "last_grade": "good"
   },
   "BGP008": {
-   "state": "new",
-   "ease": 2.5,
-   "interval": 0,
-   "due": null,
-   "reps": 0,
+   "state": "review",
+   "ease": 2.2,
+   "interval": 1,
+   "due": "2027-01-03T02:05:59+08:00",
+   "reps": 3,
    "lapses": 0,
-   "last": null,
-   "last_grade": null
+   "last": "2027-01-02T02:05:59+08:00",
+   "last_grade": "good"
   },
   "BGP009": {
-   "state": "new",
+   "state": "review",
    "ease": 2.5,
-   "interval": 0,
-   "due": null,
-   "reps": 0,
+   "interval": 1,
+   "due": "2027-01-03T02:06:32+08:00",
+   "reps": 3,
    "lapses": 0,
-   "last": null,
-   "last_grade": null
+   "last": "2027-01-02T02:06:32+08:00",
+   "last_grade": "good"
   },
   "BGP010": {
-   "state": "new",
+   "state": "review",
    "ease": 2.5,
-   "interval": 0,
-   "due": null,
-   "reps": 0,
+   "interval": 1,
+   "due": "2027-01-03T00:03:16+08:00",
+   "reps": 1,
    "lapses": 0,
-   "last": null,
-   "last_grade": null
+   "last": "2027-01-02T00:03:16+08:00",
+   "last_grade": "good"
   },
   "BGP011": {
-   "state": "new",
-   "ease": 2.5,
-   "interval": 0,
-   "due": null,
-   "reps": 0,
+   "state": "review",
+   "ease": 2.35,
+   "interval": 1,
+   "due": "2027-01-03T00:26:27+08:00",
+   "reps": 2,
    "lapses": 0,
-   "last": null,
-   "last_grade": null
+   "last": "2027-01-02T00:26:27+08:00",
+   "last_grade": "good"
   },
   "BGP012": {
-   "state": "new",
+   "state": "review",
    "ease": 2.5,
-   "interval": 0,
-   "due": null,
-   "reps": 0,
+   "interval": 1,
+   "due": "2027-01-03T00:26:40+08:00",
+   "reps": 2,
    "lapses": 0,
-   "last": null,
-   "last_grade": null
+   "last": "2027-01-02T00:26:40+08:00",
+   "last_grade": "good"
   },
   "BGP013": {
-   "state": "new",
-   "ease": 2.5,
-   "interval": 0,
-   "due": null,
-   "reps": 0,
+   "state": "review",
+   "ease": 2.35,
+   "interval": 1,
+   "due": "2027-01-03T02:07:20+08:00",
+   "reps": 3,
    "lapses": 0,
-   "last": null,
-   "last_grade": null
+   "last": "2027-01-02T02:07:20+08:00",
+   "last_grade": "good"
   },
   "BGP014": {
-   "state": "new",
-   "ease": 2.5,
+   "state": "learning",
+   "ease": 2.2,
    "interval": 0,
-   "due": null,
-   "reps": 0,
+   "due": "2027-01-02T02:17:55+08:00",
+   "reps": 3,
    "lapses": 0,
-   "last": null,
-   "last_grade": null
+   "last": "2027-01-02T02:07:55+08:00",
+   "last_grade": "hard"
   },
   "BGP015": {
-   "state": "new",
+   "state": "review",
    "ease": 2.5,
-   "interval": 0,
-   "due": null,
-   "reps": 0,
+   "interval": 1,
+   "due": "2027-01-03T00:28:48+08:00",
+   "reps": 2,
    "lapses": 0,
-   "last": null,
-   "last_grade": null
+   "last": "2027-01-02T00:28:48+08:00",
+   "last_grade": "good"
   },
   "BGP016": {
-   "state": "new",
+   "state": "review",
    "ease": 2.5,
-   "interval": 0,
-   "due": null,
-   "reps": 0,
+   "interval": 1,
+   "due": "2027-01-03T00:12:24+08:00",
+   "reps": 1,
    "lapses": 0,
-   "last": null,
-   "last_grade": null
+   "last": "2027-01-02T00:12:24+08:00",
+   "last_grade": "good"
   },
   "BGP017": {
-   "state": "new",
+   "state": "review",
    "ease": 2.5,
-   "interval": 0,
-   "due": null,
-   "reps": 0,
+   "interval": 1,
+   "due": "2027-01-03T00:29:20+08:00",
+   "reps": 2,
    "lapses": 0,
-   "last": null,
-   "last_grade": null
+   "last": "2027-01-02T00:29:20+08:00",
+   "last_grade": "good"
   },
   "BGP018": {
-   "state": "new",
+   "state": "review",
    "ease": 2.5,
-   "interval": 0,
-   "due": null,
-   "reps": 0,
+   "interval": 1,
+   "due": "2027-01-03T00:29:55+08:00",
+   "reps": 2,
    "lapses": 0,
-   "last": null,
-   "last_grade": null
+   "last": "2027-01-02T00:29:55+08:00",
+   "last_grade": "good"
   },
   "BGP019": {
-   "state": "new",
-   "ease": 2.5,
-   "interval": 0,
-   "due": null,
-   "reps": 0,
+   "state": "review",
+   "ease": 2.35,
+   "interval": 1,
+   "due": "2027-01-03T00:30:24+08:00",
+   "reps": 2,
    "lapses": 0,
-   "last": null,
-   "last_grade": null
+   "last": "2027-01-02T00:30:24+08:00",
+   "last_grade": "good"
   },
   "BGP020": {
-   "state": "new",
-   "ease": 2.5,
+   "state": "learning",
+   "ease": 2.35,
    "interval": 0,
-   "due": null,
-   "reps": 0,
+   "due": "2027-01-02T02:15:10+08:00",
+   "reps": 2,
    "lapses": 0,
-   "last": null,
-   "last_grade": null
+   "last": "2027-01-02T02:05:10+08:00",
+   "last_grade": "hard"
   },
   "BGP021": {
-   "state": "new",
-   "ease": 2.5,
-   "interval": 0,
-   "due": null,
-   "reps": 0,
+   "state": "review",
+   "ease": 2.35,
+   "interval": 1,
+   "due": "2027-01-03T02:10:23+08:00",
+   "reps": 2,
    "lapses": 0,
-   "last": null,
-   "last_grade": null
+   "last": "2027-01-02T02:10:23+08:00",
+   "last_grade": "good"
   },
   "BGP022": {
-   "state": "new",
+   "state": "review",
    "ease": 2.5,
-   "interval": 0,
-   "due": null,
-   "reps": 0,
+   "interval": 1,
+   "due": "2027-01-03T02:10:37+08:00",
+   "reps": 2,
    "lapses": 0,
-   "last": null,
-   "last_grade": null
+   "last": "2027-01-02T02:10:37+08:00",
+   "last_grade": "good"
   },
   "BGP023": {
-   "state": "new",
+   "state": "review",
    "ease": 2.5,
-   "interval": 0,
-   "due": null,
-   "reps": 0,
+   "interval": 1,
+   "due": "2027-01-03T00:33:01+08:00",
+   "reps": 1,
    "lapses": 0,
-   "last": null,
-   "last_grade": null
+   "last": "2027-01-02T00:33:01+08:00",
+   "last_grade": "good"
   },
   "BGP024": {
-   "state": "new",
+   "state": "review",
    "ease": 2.5,
-   "interval": 0,
-   "due": null,
-   "reps": 0,
+   "interval": 1,
+   "due": "2027-01-03T00:33:30+08:00",
+   "reps": 1,
    "lapses": 0,
-   "last": null,
-   "last_grade": null
+   "last": "2027-01-02T00:33:30+08:00",
+   "last_grade": "good"
   },
   "BGP025": {
-   "state": "new",
+   "state": "learning",
    "ease": 2.5,
    "interval": 0,
-   "due": null,
-   "reps": 0,
+   "due": "2027-01-02T02:21:10+08:00",
+   "reps": 1,
    "lapses": 0,
-   "last": null,
-   "last_grade": null
+   "last": "2027-01-02T02:11:10+08:00",
+   "last_grade": "again"
   },
   "BGP026": {
-   "state": "new",
+   "state": "review",
    "ease": 2.5,
-   "interval": 0,
-   "due": null,
-   "reps": 0,
+   "interval": 1,
+   "due": "2027-01-03T15:12:32+08:00",
+   "reps": 1,
    "lapses": 0,
-   "last": null,
-   "last_grade": null
+   "last": "2027-01-02T15:12:32+08:00",
+   "last_grade": "good"
   },
   "BGP027": {
    "state": "new",
@@ -7579,6 +7579,377 @@
    "grade": "again",
    "interval": 0,
    "state": "learning"
+  },
+  {
+   "t": "2027-01-01T15:01:10+08:00",
+   "id": "G42",
+   "grade": "hard",
+   "interval": 0,
+   "state": "learning"
+  },
+  {
+   "t": "2027-01-01T15:01:33+08:00",
+   "id": "G47",
+   "grade": "again",
+   "interval": 0,
+   "state": "learning"
+  },
+  {
+   "t": "2027-01-01T15:03:22+08:00",
+   "id": "G48",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2027-01-01T15:03:35+08:00",
+   "id": "G22",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2027-01-01T15:04:11+08:00",
+   "id": "G26",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2027-01-01T15:04:13+08:00",
+   "id": "B15",
+   "grade": "good",
+   "interval": 2,
+   "state": "review"
+  },
+  {
+   "t": "2027-01-01T15:05:45+08:00",
+   "id": "BGP001",
+   "grade": "again",
+   "interval": 0,
+   "state": "learning"
+  },
+  {
+   "t": "2027-01-01T15:06:35+08:00",
+   "id": "BGP002",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2027-01-01T15:07:01+08:00",
+   "id": "BGP003",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2027-01-01T15:15:46+08:00",
+   "id": "BGP004",
+   "grade": "again",
+   "interval": 0,
+   "state": "learning"
+  },
+  {
+   "t": "2027-01-01T15:16:10+08:00",
+   "id": "BGP005",
+   "grade": "again",
+   "interval": 0,
+   "state": "learning"
+  },
+  {
+   "t": "2027-01-02T00:01:12+08:00",
+   "id": "BGP006",
+   "grade": "hard",
+   "interval": 0,
+   "state": "learning"
+  },
+  {
+   "t": "2027-01-02T00:02:09+08:00",
+   "id": "BGP007",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2027-01-02T00:02:27+08:00",
+   "id": "BGP008",
+   "grade": "hard",
+   "interval": 0,
+   "state": "learning"
+  },
+  {
+   "t": "2027-01-02T00:02:51+08:00",
+   "id": "BGP009",
+   "grade": "again",
+   "interval": 0,
+   "state": "learning"
+  },
+  {
+   "t": "2027-01-02T00:03:16+08:00",
+   "id": "BGP010",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2027-01-02T00:04:02+08:00",
+   "id": "BGP011",
+   "grade": "hard",
+   "interval": 0,
+   "state": "learning"
+  },
+  {
+   "t": "2027-01-02T00:05:13+08:00",
+   "id": "BGP012",
+   "grade": "again",
+   "interval": 0,
+   "state": "learning"
+  },
+  {
+   "t": "2027-01-02T00:05:45+08:00",
+   "id": "BGP013",
+   "grade": "again",
+   "interval": 0,
+   "state": "learning"
+  },
+  {
+   "t": "2027-01-02T00:06:23+08:00",
+   "id": "BGP014",
+   "grade": "again",
+   "interval": 0,
+   "state": "learning"
+  },
+  {
+   "t": "2027-01-02T00:12:01+08:00",
+   "id": "BGP015",
+   "grade": "again",
+   "interval": 0,
+   "state": "learning"
+  },
+  {
+   "t": "2027-01-02T00:12:24+08:00",
+   "id": "BGP016",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2027-01-02T00:12:39+08:00",
+   "id": "BGP017",
+   "grade": "again",
+   "interval": 0,
+   "state": "learning"
+  },
+  {
+   "t": "2027-01-02T00:14:36+08:00",
+   "id": "BGP018",
+   "grade": "again",
+   "interval": 0,
+   "state": "learning"
+  },
+  {
+   "t": "2027-01-02T00:19:40+08:00",
+   "id": "BGP019",
+   "grade": "hard",
+   "interval": 0,
+   "state": "learning"
+  },
+  {
+   "t": "2027-01-02T00:22:23+08:00",
+   "id": "BGP020",
+   "grade": "again",
+   "interval": 0,
+   "state": "learning"
+  },
+  {
+   "t": "2027-01-02T00:23:56+08:00",
+   "id": "BGP001",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2027-01-02T00:24:18+08:00",
+   "id": "BGP004",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2027-01-02T00:24:28+08:00",
+   "id": "BGP005",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2027-01-02T00:24:45+08:00",
+   "id": "BGP006",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2027-01-02T00:25:06+08:00",
+   "id": "BGP008",
+   "grade": "hard",
+   "interval": 0,
+   "state": "learning"
+  },
+  {
+   "t": "2027-01-02T00:25:42+08:00",
+   "id": "BGP009",
+   "grade": "again",
+   "interval": 0,
+   "state": "learning"
+  },
+  {
+   "t": "2027-01-02T00:26:27+08:00",
+   "id": "BGP011",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2027-01-02T00:26:40+08:00",
+   "id": "BGP012",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2027-01-02T00:27:49+08:00",
+   "id": "BGP013",
+   "grade": "hard",
+   "interval": 0,
+   "state": "learning"
+  },
+  {
+   "t": "2027-01-02T00:28:07+08:00",
+   "id": "BGP014",
+   "grade": "hard",
+   "interval": 0,
+   "state": "learning"
+  },
+  {
+   "t": "2027-01-02T00:28:48+08:00",
+   "id": "BGP015",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2027-01-02T00:29:20+08:00",
+   "id": "BGP017",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2027-01-02T00:29:55+08:00",
+   "id": "BGP018",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2027-01-02T00:30:24+08:00",
+   "id": "BGP019",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2027-01-02T00:31:53+08:00",
+   "id": "BGP021",
+   "grade": "hard",
+   "interval": 0,
+   "state": "learning"
+  },
+  {
+   "t": "2027-01-02T00:32:29+08:00",
+   "id": "BGP022",
+   "grade": "again",
+   "interval": 0,
+   "state": "learning"
+  },
+  {
+   "t": "2027-01-02T00:33:01+08:00",
+   "id": "BGP023",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2027-01-02T00:33:30+08:00",
+   "id": "BGP024",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2027-01-02T02:05:10+08:00",
+   "id": "BGP020",
+   "grade": "hard",
+   "interval": 0,
+   "state": "learning"
+  },
+  {
+   "t": "2027-01-02T02:05:59+08:00",
+   "id": "BGP008",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2027-01-02T02:06:32+08:00",
+   "id": "BGP009",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2027-01-02T02:07:20+08:00",
+   "id": "BGP013",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2027-01-02T02:07:55+08:00",
+   "id": "BGP014",
+   "grade": "hard",
+   "interval": 0,
+   "state": "learning"
+  },
+  {
+   "t": "2027-01-02T02:10:23+08:00",
+   "id": "BGP021",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2027-01-02T02:10:37+08:00",
+   "id": "BGP022",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
+  },
+  {
+   "t": "2027-01-02T02:11:10+08:00",
+   "id": "BGP025",
+   "grade": "again",
+   "interval": 0,
+   "state": "learning"
+  },
+  {
+   "t": "2027-01-02T15:12:32+08:00",
+   "id": "BGP026",
+   "grade": "good",
+   "interval": 1,
+   "state": "review"
   }
  ]
 }
